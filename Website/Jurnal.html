@@ -1,104 +1,204 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jurnal PKL</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #15191f;
-    font-family: Arial, sans-serif;
-    color: white;
-}
-
-.container {
-    width: 90%;
-    max-width: 360px;
-    text-align: center;
-}
-
-h2 {
-    margin-bottom: 12px;
-    font-size: 25px;
-}
-
-.deskripsi {
-    color: #aab7c4;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-a {
-    display: block;
-    padding: 16px;
-    margin: 12px 0;
-    border-radius: 10px;
-    background: #252d38;
-    border: 1px solid #394756;
-    color: #d8efff;
-    text-decoration: none;
-    font-weight: bold;
-    transition: background .2s, border-color .2s;
-}
-
-a:hover {
-    background: #30485c;
-    border-color: #56b9ec;
-}
-
-.catatan {
-    margin-top: 24px;
-    padding: 14px;
-    border-radius: 9px;
-    background: #202731;
-    border: 1px solid #343e49;
-    color: #aebdca;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.catatan strong {
-    color: #d8efff;
-}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px 0;background:#15191f;font-family:Arial,sans-serif;color:#fff}
+.container{width:90%;max-width:360px;text-align:center}
+h2{margin:0 0 12px;font-size:25px}
+.deskripsi{color:#aab7c4;font-size:14px;line-height:1.6;margin:0 0 25px}
+.tombol-pdf{display:block;width:100%;padding:16px;margin:12px 0;border-radius:10px;background:#252d38;border:1px solid #394756;color:#d8efff;text-decoration:none;font-weight:bold;font-size:15px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.tombol-pdf:hover{background:#30485c;border-color:#56b9ec;transform:translateY(-1px)}
+.tombol-pdf:disabled{opacity:.6;cursor:wait;transform:none}
+.catatan{margin-top:24px;padding:14px;border-radius:9px;background:#202731;border:1px solid #343e49;color:#aebdca;font-size:13px;line-height:1.7}
+.catatan strong{color:#d8efff}
+.notifikasi{position:fixed;left:50%;bottom:24px;z-index:30;width:calc(100% - 32px);max-width:390px;padding:13px 16px;border:1px solid #3d6178;border-radius:12px;background:#202c38;color:#e5f5ff;font-size:13px;line-height:1.5;box-shadow:0 10px 35px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.notifikasi.tampil{opacity:1;transform:translate(-50%,0)}
+#halamanLoading{display:none;width:100%;max-width:430px;padding:24px}
+.panel-loading{width:100%;padding:30px 22px;border:1px solid #343e49;border-radius:17px;background:#202731;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.loader{width:54px;height:54px;margin:0 auto 22px;border:4px solid #394756;border-top-color:#56b9ec;border-radius:50%;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.panel-loading h2{font-size:21px;margin:0 0 12px}
+.panel-loading p{color:#aab7c4;font-size:14px;line-height:1.7;margin:0}
+.track{height:9px;margin:23px 0 11px;border-radius:20px;background:#394756;overflow:hidden}
+.fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#258bc2,#69d0ff);transition:width .15s linear}
+.fill.indeterminate{width:34%;animation:jalan 1.25s ease-in-out infinite alternate}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(190%)}}
+.status{color:#d8efff;font-size:13px;font-weight:bold;min-height:19px;overflow-wrap:anywhere}
+.pesan-sabar{margin-top:9px!important;color:#d8efff!important;font-weight:bold}
+.error{display:none;margin-top:18px;padding:13px;border-radius:10px;background:#34272a;border:1px solid #68434a;color:#ffd8dc;font-size:13px;line-height:1.6}
+.aksi-error{display:none;margin-top:16px}
+.aksi-error button,.aksi-error a{display:inline-block;margin:5px;padding:11px 14px;border:1px solid #45647a;border-radius:9px;background:#293b49;color:#d8efff;text-decoration:none;font-size:13px;font-weight:bold;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
+<main class="container" id="halamanUtama">
     <h2>Jurnal PKL</h2>
+    <p class="deskripsi">Silakan pilih bagian jurnal yang ingin dibaca.</p>
 
-    <p class="deskripsi">
-        Silakan pilih bagian jurnal yang ingin dibaca.
-    </p>
-
-    <a href="https://ahmadrijani.github.io/pkl/file/jurnal/part1.pdf">
-        Baca Part 1
-    </a>
-
-    <a href="https://ahmadrijani.github.io/pkl/file/jurnal/part2.pdf">
-        Baca Part 2
-    </a>
+    <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/part1.pdf" data-nama="Part 1">Baca Part 1</a>
+    <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/part2.pdf" data-nama="Part 2">Baca Part 2</a>
+    <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/PART%203.pdf" data-nama="Part 3">Baca Part 3</a>
 
     <div class="catatan">
         <strong>Informasi</strong><br>
-        Ukuran file cukup besar, jadi tunggu saja hingga dokumen selesai dimuat.
+        Pilih bagian jurnal untuk mulai memuat dokumen. Proses loading akan tampil di halaman ini.
     </div>
+</main>
 
-</div>
+<section id="halamanLoading" aria-live="polite">
+    <div class="panel-loading">
+        <div class="loader" id="ikonLoading"></div>
+        <h2 id="judulLoading">Sedang memuat jurnal</h2>
+        <p id="pesanLoading">Sabar ya, masih loading. Dokumen sedang disiapkan.</p>
+        <div class="track" id="trackLoading"><div class="fill indeterminate" id="barLoading"></div></div>
+        <div class="status" id="statusLoading">Menghubungkan ke server...</div>
+        <p class="pesan-sabar" id="pesanSabar">Sabar ya, masih loading...</p>
+        <div class="error" id="errorLoading"></div>
+        <div class="aksi-error" id="aksiError">
+            <button type="button" id="tombolKembali">Kembali ke daftar jurnal</button>
+            <a id="tautanLangsung" href="#">Coba buka PDF langsung</a>
+        </div>
+    </div>
+</section>
 
+<div class="notifikasi" id="notifikasi" role="status" aria-live="polite"></div>
+
+<script>
+let sedangMemuat = false;
+let timerNotifikasi;
+let urlPDFAktif = "";
+
+const halamanUtama = document.getElementById("halamanUtama");
+const halamanLoading = document.getElementById("halamanLoading");
+const notifikasi = document.getElementById("notifikasi");
+const tombolKembali = document.getElementById("tombolKembali");
+const tautanLangsung = document.getElementById("tautanLangsung");
+
+function tampilkanNotifikasi(pesan){
+    notifikasi.textContent = pesan;
+    notifikasi.classList.add("tampil");
+    clearTimeout(timerNotifikasi);
+    timerNotifikasi = setTimeout(()=>notifikasi.classList.remove("tampil"),3500);
+}
+
+function formatUkuran(bytes){
+    if(bytes < 1024) return bytes + " B";
+    if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+    return (bytes/(1024*1024)).toFixed(1) + " MB";
+}
+
+function perbaruiLoading(persen,status,indeterminate=false){
+    const bar = document.getElementById("barLoading");
+    bar.classList.toggle("indeterminate",indeterminate);
+    if(!indeterminate) bar.style.width = persen + "%";
+    document.getElementById("statusLoading").textContent = status;
+}
+
+function tampilkanHalamanLoading(nama){
+    halamanUtama.style.display = "none";
+    halamanLoading.style.display = "block";
+    document.title = "Memuat Jurnal " + nama + "...";
+    document.getElementById("ikonLoading").style.display = "block";
+    document.getElementById("judulLoading").textContent = "Sedang mengunduh Jurnal " + nama;
+    document.getElementById("pesanLoading").textContent = "Dokumen sedang diunduh agar bisa dibuka dengan lancar.";
+    document.getElementById("pesanSabar").style.display = "block";
+    document.getElementById("pesanSabar").textContent = "Sabar ya, masih loading...";
+    document.getElementById("trackLoading").style.display = "block";
+    document.getElementById("errorLoading").style.display = "none";
+    document.getElementById("aksiError").style.display = "none";
+    perbaruiLoading(0,"Menghubungkan ke server...",true);
+}
+
+function tampilkanError(pesan){
+    document.getElementById("ikonLoading").style.display = "none";
+    document.getElementById("judulLoading").textContent = "Download belum berhasil";
+    document.getElementById("pesanLoading").textContent = "Maaf, dokumen belum dapat dimuat.";
+    document.getElementById("pesanSabar").style.display = "none";
+    document.getElementById("trackLoading").style.display = "none";
+    const error = document.getElementById("errorLoading");
+    error.textContent = pesan;
+    error.style.display = "block";
+    tautanLangsung.href = urlPDFAktif;
+    document.getElementById("aksiError").style.display = "block";
+    document.title = "Gagal Memuat Jurnal";
+}
+
+async function muatPDF(url,nama){
+    if(sedangMemuat) return;
+    sedangMemuat = true;
+    urlPDFAktif = url;
+    tampilkanHalamanLoading(nama);
+    tampilkanNotifikasi("Download Jurnal " + nama + " dimulai.");
+
+    try{
+        const response = await fetch(url,{cache:"no-cache"});
+        if(!response.ok) throw new Error("Server mengirim status " + response.status + ".");
+
+        const ukuran = Number(response.headers.get("Content-Length")) || 0;
+        let blob;
+
+        if(response.body && response.body.getReader){
+            const reader = response.body.getReader();
+            const chunks = [];
+            let diterima = 0;
+
+            while(true){
+                const hasil = await reader.read();
+                if(hasil.done) break;
+                chunks.push(hasil.value);
+                diterima += hasil.value.byteLength;
+
+                if(ukuran > 0){
+                    const persen = Math.min(99,Math.round((diterima/ukuran)*100));
+                    perbaruiLoading(persen,persen + "% • " + formatUkuran(diterima) + " / " + formatUkuran(ukuran));
+                }else{
+                    perbaruiLoading(0,formatUkuran(diterima) + " diterima • Dokumen masih dimuat",true);
+                }
+            }
+            blob = new Blob(chunks,{type:response.headers.get("Content-Type") || "application/pdf"});
+        }else{
+            perbaruiLoading(0,"Sabar ya, masih loading...",true);
+            blob = await response.blob();
+        }
+
+        perbaruiLoading(100,"100% • Download selesai");
+        document.getElementById("ikonLoading").style.display = "none";
+        document.getElementById("judulLoading").textContent = "Download selesai";
+        document.getElementById("pesanLoading").textContent = "Jurnal " + nama + " sedang dibuka di tab ini...";
+        document.getElementById("pesanSabar").textContent = "Selesai. Membuka dokumen...";
+        document.title = "Membuka Jurnal " + nama + "...";
+        tampilkanNotifikasi("Download selesai. Membuka Jurnal " + nama + ".");
+
+        const objectURL = URL.createObjectURL(blob);
+        // Navigasi di tab yang sama; tidak membuat tab atau jendela baru.
+        window.location.replace(objectURL);
+    }catch(error){
+        tampilkanError(error.message || "Terjadi kesalahan saat mengunduh dokumen.");
+        tampilkanNotifikasi("Download gagal. Lihat pemberitahuan pada halaman.");
+        sedangMemuat = false;
+    }
+}
+
+document.querySelectorAll(".tombol-pdf").forEach(link=>{
+    link.addEventListener("click",event=>{
+        event.preventDefault();
+        if(sedangMemuat) return;
+        muatPDF(link.href,link.dataset.nama || "Jurnal");
+    });
+});
+
+tombolKembali.addEventListener("click",()=>{
+    sedangMemuat = false;
+    halamanLoading.style.display = "none";
+    halamanUtama.style.display = "block";
+    document.title = "Jurnal PKL";
+    window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
 </body>
 </html>

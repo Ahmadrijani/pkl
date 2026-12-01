@@ -13,6 +13,13 @@ h2{margin:0 0 12px;font-size:25px}
 .tombol-pdf{display:block;width:100%;padding:16px;margin:12px 0;border-radius:10px;background:#252d38;border:1px solid #394756;color:#d8efff;text-decoration:none;font-weight:bold;font-size:15px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .tombol-pdf:hover{background:#30485c;border-color:#56b9ec;transform:translateY(-1px)}
 .tombol-pdf:disabled{opacity:.6;cursor:wait;transform:none}
+.judul-langsung{margin:22px 0 10px;color:#aab7c4;font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase}
+.grup-langsung{display:grid;grid-template-columns:1fr;gap:8px}
+.tombol-langsung{display:block;width:100%;padding:13px 14px;border-radius:9px;background:#1d252e;border:1px solid #465565;color:#c8d9e7;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer;transition:background .2s,border-color .2s}
+.tombol-langsung:hover{background:#293846;border-color:#6b8ba5}
+.panel-loading{position:relative}
+.tombol-batal{position:absolute;top:10px;right:10px;width:34px;height:34px;border:1px solid #526170;border-radius:9px;background:#293541;color:#e5f5ff;font-size:22px;line-height:1;cursor:pointer}
+.tombol-batal:hover{background:#49343a;border-color:#a36a73}
 .catatan{margin-top:24px;padding:14px;border-radius:9px;background:#202731;border:1px solid #343e49;color:#aebdca;font-size:13px;line-height:1.7}
 .catatan strong{color:#d8efff}
 .notifikasi{position:fixed;left:50%;bottom:24px;z-index:30;width:calc(100% - 32px);max-width:390px;padding:13px 16px;border:1px solid #3d6178;border-radius:12px;background:#202c38;color:#e5f5ff;font-size:13px;line-height:1.5;box-shadow:0 10px 35px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
@@ -42,7 +49,14 @@ h2{margin:0 0 12px;font-size:25px}
 
     <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/part1.pdf" data-nama="Part 1">Baca Part 1</a>
     <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/part2.pdf" data-nama="Part 2">Baca Part 2</a>
-    <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/PART%203.pdf" data-nama="Part 3">Baca Part 3</a>
+    <a class="tombol-pdf" href="https://ahmadrijani.github.io/pkl/file/jurnal/PART%203.pdf" data-nama="Part 3">Download Part 3</a>
+
+    <p class="judul-langsung">Atau buka langsung PDF</p>
+    <div class="grup-langsung">
+        <a class="tombol-langsung" href="https://ahmadrijani.github.io/pkl/file/jurnal/part1.pdf">Buka PDF Part 1</a>
+        <a class="tombol-langsung" href="https://ahmadrijani.github.io/pkl/file/jurnal/part2.pdf">Buka PDF Part 2</a>
+        <a class="tombol-langsung" href="https://ahmadrijani.github.io/pkl/file/jurnal/PART%203.pdf">Buka PDF Part 3</a>
+    </div>
 
     <div class="catatan">
         <strong>Informasi</strong><br>
@@ -52,6 +66,7 @@ h2{margin:0 0 12px;font-size:25px}
 
 <section id="halamanLoading" aria-live="polite">
     <div class="panel-loading">
+        <button type="button" class="tombol-batal" id="tombolBatal" aria-label="Batalkan download" title="Batalkan download">×</button>
         <div class="loader" id="ikonLoading"></div>
         <h2 id="judulLoading">Sedang memuat jurnal</h2>
         <p id="pesanLoading">Sabar ya, masih loading. Dokumen sedang disiapkan.</p>
@@ -72,6 +87,7 @@ h2{margin:0 0 12px;font-size:25px}
 let sedangMemuat = false;
 let timerNotifikasi;
 let urlPDFAktif = "";
+let pengendaliDownload = null;
 
 const halamanUtama = document.getElementById("halamanUtama");
 const halamanLoading = document.getElementById("halamanLoading");
@@ -131,12 +147,13 @@ function tampilkanError(pesan){
 async function muatPDF(url,nama){
     if(sedangMemuat) return;
     sedangMemuat = true;
+    pengendaliDownload = new AbortController();
     urlPDFAktif = url;
     tampilkanHalamanLoading(nama);
     tampilkanNotifikasi("Download Jurnal " + nama + " dimulai.");
 
     try{
-        const response = await fetch(url,{cache:"no-cache"});
+        const response = await fetch(url,{cache:"no-cache",signal:pengendaliDownload.signal});
         if(!response.ok) throw new Error("Server mengirim status " + response.status + ".");
 
         const ukuran = Number(response.headers.get("Content-Length")) || 0;
@@ -178,10 +195,23 @@ async function muatPDF(url,nama){
         // Navigasi di tab yang sama; tidak membuat tab atau jendela baru.
         window.location.replace(objectURL);
     }catch(error){
+        if(error.name === "AbortError") return;
         tampilkanError(error.message || "Terjadi kesalahan saat mengunduh dokumen.");
         tampilkanNotifikasi("Download gagal. Lihat pemberitahuan pada halaman.");
         sedangMemuat = false;
+        pengendaliDownload = null;
     }
+}
+
+function batalkanDownload(){
+    if(pengendaliDownload) pengendaliDownload.abort();
+    pengendaliDownload = null;
+    sedangMemuat = false;
+    halamanLoading.style.display = "none";
+    halamanUtama.style.display = "block";
+    document.title = "Jurnal PKL";
+    tampilkanNotifikasi("Download dibatalkan.");
+    window.scrollTo({top:0,behavior:"smooth"});
 }
 
 document.querySelectorAll(".tombol-pdf").forEach(link=>{
@@ -192,7 +222,11 @@ document.querySelectorAll(".tombol-pdf").forEach(link=>{
     });
 });
 
+document.getElementById("tombolBatal").addEventListener("click",batalkanDownload);
+
 tombolKembali.addEventListener("click",()=>{
+    if(pengendaliDownload) pengendaliDownload.abort();
+    pengendaliDownload = null;
     sedangMemuat = false;
     halamanLoading.style.display = "none";
     halamanUtama.style.display = "block";

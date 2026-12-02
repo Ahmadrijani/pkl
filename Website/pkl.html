@@ -39,6 +39,15 @@ h2{
     margin:0 0 25px;
 }
 
+.judul-langsung{
+    margin:23px 0 10px;
+    color:#aab7c4;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+}
+
 .tombol-pdf{
     display:block;
     width:100%;
@@ -60,6 +69,32 @@ h2{
     background:#30485c;
     border-color:#56b9ec;
     transform:translateY(-1px);
+}
+
+.grup-langsung{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+}
+
+.tombol-langsung{
+    display:block;
+    width:100%;
+    padding:13px 14px;
+    border-radius:9px;
+    background:#1d252e;
+    border:1px solid #465565;
+    color:#c8d9e7;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:background .2s,border-color .2s;
+}
+
+.tombol-langsung:hover{
+    background:#293846;
+    border-color:#6b8ba5;
 }
 
 .catatan{
@@ -259,26 +294,50 @@ h2{
         Silakan pilih dokumen PKL yang ingin dibuka.
     </p>
 
+    <p class="judul-langsung">Buka langsung PDF</p>
+
+    <div class="grup-langsung">
+
+        <a class="tombol-langsung"
+           href="https://ahmadrijani.github.io/pkl/file/laporan-pkl.pdf">
+           Buka Laporan PKL
+        </a>
+
+        <a class="tombol-langsung"
+           href="https://ahmadrijani.github.io/pkl/file/sidang-pkl.pdf">
+           Buka Sidang PKL
+        </a>
+
+        <a class="tombol-langsung"
+           href="https://ahmadrijani.github.io/pkl/file/laporan-pkl-cetak.pdf">
+           Buka Laporan PKL (Versi Cetak)
+        </a>
+
+    </div>
+
+    <p class="judul-langsung">Buka dengan animasi loading</p>
+
     <a class="tombol-pdf"
        href="https://ahmadrijani.github.io/pkl/file/laporan-pkl.pdf"
        data-nama="Laporan PKL">
-       Buka Laporan PKL
+       Baca Laporan PKL
     </a>
 
     <a class="tombol-pdf"
        href="https://ahmadrijani.github.io/pkl/file/sidang-pkl.pdf"
        data-nama="Sidang PKL">
-       Buka Sidang PKL
+       Baca Sidang PKL
     </a>
 
     <a class="tombol-pdf"
        href="https://ahmadrijani.github.io/pkl/file/laporan-pkl-cetak.pdf"
        data-nama="Laporan PKL (Versi Cetak)">
-       Buka Laporan PKL (Versi Cetak)
+       Baca Laporan PKL (Versi Cetak)
     </a>
 
     <div class="catatan">
         <strong>Informasi</strong><br>
+        Gunakan buka langsung untuk mengakses PDF tanpa animasi loading.
         Ukuran file cukup besar, jadi tunggu hingga dokumen selesai dimuat.
     </div>
 
@@ -292,8 +351,7 @@ h2{
         <button type="button"
                 class="tombol-batal"
                 id="tombolBatal"
-                aria-label="Batalkan download"
-                title="Batalkan download">×</button>
+                aria-label="Batalkan download">×</button>
 
         <div class="loader" id="ikonLoading"></div>
 
@@ -364,11 +422,7 @@ function tampilkanNotifikasi(pesan){
 
 function formatUkuran(bytes){
     if(bytes < 1024) return bytes + " B";
-
-    if(bytes < 1024*1024){
-        return (bytes/1024).toFixed(1) + " KB";
-    }
-
+    if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
     return (bytes/(1024*1024)).toFixed(1) + " MB";
 }
 
@@ -401,7 +455,6 @@ function tampilkanHalamanLoading(nama){
         "Dokumen sedang diunduh agar bisa dibuka dengan lancar.";
 
     document.getElementById("pesanSabar").style.display = "block";
-
     document.getElementById("pesanSabar").textContent =
         "Sabar ya, masih loading...";
 
@@ -459,16 +512,13 @@ async function muatPDF(url,nama){
             throw new Error("Server mengirim status " + response.status + ".");
         }
 
-        const ukuran =
-            Number(response.headers.get("Content-Length")) || 0;
-
+        const ukuran = Number(response.headers.get("Content-Length")) || 0;
         let blob;
 
         if(response.body && response.body.getReader){
 
             const reader = response.body.getReader();
             const chunks = [];
-
             let diterima = 0;
 
             while(true){
@@ -513,7 +563,6 @@ async function muatPDF(url,nama){
         }else{
 
             perbaruiLoading(0,"Sabar ya, masih loading...",true);
-
             blob = await response.blob();
 
         }
@@ -533,13 +582,10 @@ async function muatPDF(url,nama){
 
         document.title = "Membuka " + nama + "...";
 
-        tampilkanNotifikasi(
-            "Download selesai. Membuka " + nama + "."
-        );
+        tampilkanNotifikasi("Download selesai. Membuka " + nama + ".");
 
         const objectURL = URL.createObjectURL(blob);
 
-        // Membuka PDF di tab yang sama.
         window.location.replace(objectURL);
 
     }catch(error){
@@ -551,9 +597,7 @@ async function muatPDF(url,nama){
             "Terjadi kesalahan saat mengunduh dokumen."
         );
 
-        tampilkanNotifikasi(
-            "Download gagal. Lihat pemberitahuan pada halaman."
-        );
+        tampilkanNotifikasi("Download gagal. Lihat pemberitahuan pada halaman.");
 
         sedangMemuat = false;
         pengendaliDownload = null;
@@ -562,7 +606,6 @@ async function muatPDF(url,nama){
 
 
 function batalkanDownload(){
-
     if(pengendaliDownload){
         pengendaliDownload.abort();
     }
@@ -587,7 +630,6 @@ function batalkanDownload(){
 document.querySelectorAll(".tombol-pdf").forEach(link=>{
 
     link.addEventListener("click",event=>{
-
         event.preventDefault();
 
         if(sedangMemuat) return;
@@ -596,7 +638,6 @@ document.querySelectorAll(".tombol-pdf").forEach(link=>{
             link.href,
             link.dataset.nama || "Dokumen"
         );
-
     });
 
 });

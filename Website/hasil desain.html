@@ -744,15 +744,6 @@
 
   <div class="pg-container">
 
-    <div class="pg-source-wrap">
-      <a class="pg-source-link"
-         href="https://ahmadrijaniofficial.blogspot.com/2026/09/HASIL.html"
-         target="_blank" rel="noopener noreferrer">
-        <span class="pg-source-icon" aria-hidden="true">↗</span>
-        Buka sumber asli
-      </a>
-    </div>
-
     <header class="pg-hero">
       <div class="pg-hero-content">
         <span class="pg-eyebrow">PKL DOCUMENTATION</span>
@@ -763,6 +754,15 @@
         </p>
       </div>
     </header>
+
+    <div class="pg-source-wrap">
+      <a class="pg-source-link"
+         href="https://ahmadrijaniofficial.blogspot.com/2026/09/HASIL.html"
+         target="_blank" rel="noopener noreferrer">
+        <span class="pg-source-icon" aria-hidden="true">↗</span>
+        Buka website asli
+      </a>
+    </div>
 
     <section class="pg-stats">
       <div class="pg-stat">
@@ -909,18 +909,27 @@
           ? safeUrl(parentLink.getAttribute("href"))
           : "";
 
-        const fullImageUrl = linkedUrl &&
-          /blogger\.googleusercontent\.com$/i.test(
-            new URL(linkedUrl).hostname
-          ) ? linkedUrl : src;
+        // Gunakan tautan pembungkus hanya jika benar-benar menunjuk
+        // ke file gambar yang sama. Ini mencegah gambar tertukar.
+        let fullImageUrl = src;
+        if (linkedUrl) {
+          try {
+            const linkedHost = new URL(linkedUrl).hostname;
+            if (/blogger\.googleusercontent\.com$/i.test(linkedHost) &&
+                imageKey(linkedUrl) === imageKey(src)) {
+              fullImageUrl = linkedUrl;
+            }
+          } catch (e) {}
+        }
 
         const key = imageKey(src);
         if (seen.has(key)) return;
         seen.add(key);
 
         images.push({
+          id: "pkl-image-" + images.length,
           src: src,
-          full: fullImageUrl || src,
+          full: fullImageUrl,
           name: img.getAttribute("alt") || "Desain " + (images.length + 1),
           number: images.length + 1
         });
@@ -997,7 +1006,7 @@
         button.appendChild(wrap);
         button.appendChild(zoom);
 
-        button.addEventListener("click", () => openLightbox(item));
+        button.addEventListener("click", () => openLightbox(index, list));
 
         const info = document.createElement("div");
         info.className = "pg-item-info";
@@ -1061,8 +1070,12 @@
       });
     }
 
-    function openLightbox(item) {
-      activeIndex = filteredImages.indexOf(item);
+    function openLightbox(index, sourceList) {
+      // Kunci daftar yang sedang ditampilkan dan gunakan indeks kartu
+      // secara langsung agar klik Desain 1 tidak bergeser ke Desain 2.
+      filteredImages = Array.isArray(sourceList) ? sourceList.slice() : images.slice();
+      activeIndex = Number.isInteger(index) ? index : 0;
+      if (activeIndex < 0 || activeIndex >= filteredImages.length) activeIndex = 0;
       updateLightbox();
       lightbox.classList.add("active");
       document.body.style.overflow = "hidden";

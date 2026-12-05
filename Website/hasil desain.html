@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Galeri dokumentasi hasil karya dan desain selama Praktik Kerja Lapangan.">
+  <title>Galeri Hasil Karya &amp; Desain | Dokumentasi PKL</title>
+  <style>
+    html { background: #08090c; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: #08090c;
+      color: #f5f6fa;
+      font-family: Arial, sans-serif;
+    }
+    button, input, a { font: inherit; }
+  </style>
+</head>
+<body>
+<div id="pkl-gallery-app">
+  <style>
+    #pkl-gallery-app {
+      --pg-bg: #08090c;
+      --pg-card: #14161c;
+      --pg-text: #f5f6fa;
+      --pg-muted: #b1b5c0;
+      --pg-border: #2b2e38;
+      --pg-accent: #b5a7ff;
+      --pg-radius: 18px;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: var(--pg-text);
+      background: var(--pg-bg);
+      width: 100%;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    #pkl-gallery-app * {
+      box-sizing: border-box;
+    }
+
+    #pkl-gallery-app .pg-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 12px 35px;
+    }
+
+    /* Tautan sumber asli di bagian paling atas */
+    #pkl-gallery-app .pg-source-wrap {
+      margin: 0 0 15px;
+    }
+
+    #pkl-gallery-app .pg-source-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 17px;
+      border: 1px solid #343844;
+      border-radius: 14px;
+      background: linear-gradient(105deg, #191c24, #111319);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: .2s ease;
+      box-shadow: 0 7px 22px rgba(0,0,0,.18);
+    }
+
+    #pkl-gallery-app .pg-source-link:hover {
+      border-color: var(--pg-accent);
+      color: #fff;
+      background: #20232d;
+      transform: translateY(-1px);
+    }
+
+    #pkl-gallery-app .pg-source-icon {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: rgba(101,88,232,.11);
+      color: #fff;
+      font-size: 14px;
+      flex: 0 0 23px;
+    }
+
+    #pkl-gallery-app .pg-source-link:after {
+      content: "↗";
+      margin-left: auto;
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      opacity: .9;
+    }
+
+    #pkl-gallery-app .pg-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      padding: 35px;
+      margin-bottom: 24px;
+      background: linear-gradient(125deg, #11141b, #1b202b, #292d39);
+      color: white;
+    }
+
+    #pkl-gallery-app .pg-hero:before {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.09);
+      right: -65px;
+      top: -110px;
+    }
+
+    #pkl-gallery-app .pg-hero:after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      right: 100px;
+      bottom: -105px;
+    }
+
+    #pkl-gallery-app .pg-hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    #pkl-gallery-app .pg-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.14);
+      margin-bottom: 15px;
+    }
+
+    #pkl-gallery-app .pg-hero h2 {
+      color: #fff;
+      font-size: clamp(27px, 5vw, 43px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      font-weight: 800;
+    }
+
+    #pkl-gallery-app .pg-hero p {
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 550px;
+      margin: 0;
+    }
+
+    #pkl-gallery-app .pg-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    #pkl-gallery-app .pg-stat {
+      background: var(--pg-card);
+      border: 1px solid var(--pg-border);
+      padding: 17px;
+      border-radius: 16px;
+    }
+
+    #pkl-gallery-app .pg-stat strong {
+      display: block;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    #pkl-gallery-app .pg-stat span {
+      font-size: 11px;
+      color: var(--pg-muted);
+    }
+
+    #pkl-gallery-app .pg-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    #pkl-gallery-app .pg-heading h3 {
+      font-size: 20px;
+      margin: 0 0 4px;
+      font-weight: 800;
+    }
+
+    #pkl-gallery-app .pg-heading p {
+      color: var(--pg-muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    #pkl-gallery-app .pg-search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--pg-card);
+      border: 1px solid var(--pg-border);
+      padding: 0 14px;
+      height: 44px;
+      border-radius: 13px;
+      width: min(100%, 270px);
+    }
+
+    #pkl-gallery-app .pg-search span {
+      color: var(--pg-muted);
+    }
+
+    #pkl-gallery-app .pg-search input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--pg-text);
+      width: 100%;
+      min-width: 0;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    #pkl-gallery-app .pg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    #pkl-gallery-app .pg-item {
+      min-width: 0;
+      background: var(--pg-card);
+      border: 1px solid var(--pg-border);
+      border-radius: var(--pg-radius);
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    #pkl-gallery-app .pg-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 13px 35px rgba(0,0,0,.32);
+    }
+
+    #pkl-gallery-app .pg-image-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #171a21;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #pkl-gallery-app .pg-image-wrap {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background-color: #171a21;
+      background-image: linear-gradient(45deg,#222630 25%,transparent 25%),
+        linear-gradient(-45deg,#222630 25%,transparent 25%),
+        linear-gradient(45deg,transparent 75%,#222630 75%),
+        linear-gradient(-45deg,transparent 75%,#222630 75%);
+      background-size: 18px 18px;
+      background-position: 0 0,0 9px,9px -9px,-9px 0;
+    }
+
+    #pkl-gallery-app .pg-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform .35s;
+    }
+
+    #pkl-gallery-app .pg-item:hover img {
+      transform: scale(1.035);
+    }
+
+    #pkl-gallery-app .pg-zoom {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 34px;
+      height: 34px;
+      background: rgba(25,25,45,.75);
+      color: white;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    #pkl-gallery-app .pg-item:hover .pg-zoom {
+      opacity: 1;
+    }
+
+    #pkl-gallery-app .pg-item-info {
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #pkl-gallery-app .pg-item-info strong {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #pkl-gallery-app .pg-number {
+      font-size: 10px;
+      color: var(--pg-muted);
+      white-space: nowrap;
+    }
+
+    #pkl-gallery-app .pg-files {
+      margin-top: 35px;
+      border-top: 1px solid var(--pg-border);
+      padding-top: 25px;
+    }
+
+    #pkl-gallery-app .pg-files h3 {
+      font-size: 19px;
+      margin: 0 0 14px;
+    }
+
+    #pkl-gallery-app .pg-file {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px;
+      border: 1px solid var(--pg-border);
+      border-radius: 15px;
+      margin-bottom: 10px;
+      background: var(--pg-card);
+      text-decoration: none;
+      color: var(--pg-text);
+      transition: .2s;
+    }
+
+    #pkl-gallery-app .pg-file:hover {
+      border-color: var(--pg-accent);
+      transform: translateX(3px);
+    }
+
+    #pkl-gallery-app .pg-file-icon {
+      width: 43px;
+      height: 43px;
+      background: #fff0f0;
+      color: #e44b55;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    #pkl-gallery-app .pg-file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #pkl-gallery-app .pg-file-info strong {
+      font-size: 13px;
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    #pkl-gallery-app .pg-file-info small {
+      font-size: 11px;
+      color: var(--pg-muted);
+    }
+
+    #pkl-gallery-app .pg-arrow {
+      color: var(--pg-muted);
+      font-size: 20px;
+    }
+
+    #pkl-gallery-app .pg-loading,
+    #pkl-gallery-app .pg-error,
+    #pkl-gallery-app .pg-empty {
+      text-align: center;
+      padding: 55px 15px;
+      color: var(--pg-muted);
+      background: var(--pg-card);
+      border: 1px solid var(--pg-border);
+      border-radius: 18px;
+      font-size: 13px;
+    }
+
+    #pkl-gallery-app .pg-spinner {
+      display: inline-block;
+      width: 27px;
+      height: 27px;
+      border: 3px solid #353946;
+      border-top-color: var(--pg-accent);
+      border-radius: 50%;
+      animation: pgSpin .8s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes pgSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #pkl-gallery-app .pg-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--pg-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--pg-border);
+    }
+
+    /* LIGHTBOX */
+
+    #pkl-gallery-app .pg-lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999999;
+      inset: 0;
+      background: rgba(12,13,25,.96);
+      align-items: center;
+      justify-content: center;
+      padding: 65px 65px 75px;
+    }
+
+    #pkl-gallery-app .pg-lightbox.active {
+      display: flex;
+      animation: pgFade .2s;
+    }
+
+    @keyframes pgFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #pkl-gallery-app .pg-lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+
+    #pkl-gallery-app .pg-lb-close,
+    #pkl-gallery-app .pg-lb-prev,
+    #pkl-gallery-app .pg-lb-next {
+      position: absolute;
+      border: 0;
+      color: white;
+      background: rgba(255,255,255,.12);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transition: .2s;
+    }
+
+    #pkl-gallery-app .pg-lb-close:hover,
+    #pkl-gallery-app .pg-lb-prev:hover,
+    #pkl-gallery-app .pg-lb-next:hover {
+      background: rgba(255,255,255,.25);
+    }
+
+    #pkl-gallery-app .pg-lb-close {
+      top: 17px;
+      right: 19px;
+      width: 43px;
+      height: 43px;
+      font-size: 25px;
+    }
+
+    #pkl-gallery-app .pg-lb-prev,
+    #pkl-gallery-app .pg-lb-next {
+      top: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 25px;
+      transform: translateY(-50%);
+    }
+
+    #pkl-gallery-app .pg-lb-prev { left: 12px; }
+    #pkl-gallery-app .pg-lb-next { right: 12px; }
+
+    #pkl-gallery-app .pg-lb-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      color: white;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media(max-width: 850px) {
+      #pkl-gallery-app .pg-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+      }
+    }
+
+    @media(max-width: 520px) {
+      /* Seluruh komponen dibuat lebih ringkas untuk layar HP */
+      #pkl-gallery-app .pg-container {
+        padding: 8px 7px 20px;
+      }
+
+      #pkl-gallery-app .pg-source-wrap {
+        margin-bottom: 10px;
+      }
+
+      #pkl-gallery-app .pg-source-link {
+        width: 100%;
+        min-height: 46px;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 11px;
+      }
+
+      #pkl-gallery-app .pg-source-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+      }
+
+      #pkl-gallery-app .pg-hero {
+        padding: 21px 16px;
+        border-radius: 16px;
+        margin-bottom: 15px;
+      }
+
+      #pkl-gallery-app .pg-hero:before {
+        width: 155px;
+        height: 155px;
+        right: -55px;
+        top: -65px;
+      }
+
+      #pkl-gallery-app .pg-hero:after {
+        width: 105px;
+        height: 105px;
+        right: 48px;
+        bottom: -75px;
+      }
+
+      #pkl-gallery-app .pg-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.4px;
+        padding: 6px 9px;
+        margin-bottom: 10px;
+      }
+
+      #pkl-gallery-app .pg-hero h2 {
+        font-size: clamp(23px, 7vw, 30px);
+        line-height: 1.16;
+        margin-bottom: 8px;
+      }
+
+      #pkl-gallery-app .pg-hero p {
+        font-size: 10px;
+        line-height: 1.6;
+        max-width: 95%;
+      }
+
+      #pkl-gallery-app .pg-stats {
+        gap: 6px;
+        margin-bottom: 17px;
+      }
+
+      #pkl-gallery-app .pg-stat {
+        padding: 10px 7px;
+        border-radius: 11px;
+      }
+
+      #pkl-gallery-app .pg-stat strong {
+        font-size: 17px;
+      }
+
+      #pkl-gallery-app .pg-stat span {
+        font-size: 9px;
+      }
+
+      #pkl-gallery-app .pg-toolbar {
+        gap: 9px;
+        margin-bottom: 12px;
+      }
+
+      #pkl-gallery-app .pg-heading h3 {
+        font-size: 16px;
+      }
+
+      #pkl-gallery-app .pg-heading p {
+        font-size: 10px;
+      }
+
+      #pkl-gallery-app .pg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      #pkl-gallery-app .pg-item {
+        border-radius: 11px;
+      }
+
+      #pkl-gallery-app .pg-image-wrap {
+        padding: 5px;
+      }
+
+      #pkl-gallery-app .pg-item-info {
+        padding: 8px;
+        gap: 4px;
+      }
+
+      #pkl-gallery-app .pg-item-info strong {
+        font-size: 9px;
+      }
+
+      #pkl-gallery-app .pg-number {
+        font-size: 8px;
+      }
+
+      #pkl-gallery-app .pg-zoom {
+        width: 27px;
+        height: 27px;
+        right: 6px;
+        bottom: 6px;
+        font-size: 15px;
+        opacity: 1;
+      }
+
+      #pkl-gallery-app .pg-search {
+        width: 100%;
+        height: 39px;
+        border-radius: 10px;
+        padding: 0 11px;
+      }
+
+      #pkl-gallery-app .pg-search input {
+        font-size: 11px;
+      }
+
+      #pkl-gallery-app .pg-files {
+        margin-top: 24px;
+        padding-top: 18px;
+      }
+
+      #pkl-gallery-app .pg-files h3 {
+        font-size: 16px;
+      }
+
+      #pkl-gallery-app .pg-file {
+        padding: 11px;
+        gap: 9px;
+        border-radius: 11px;
+      }
+
+      #pkl-gallery-app .pg-file-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 9px;
+      }
+
+      #pkl-gallery-app .pg-file-info strong {
+        font-size: 11px;
+      }
+
+      #pkl-gallery-app .pg-file-info small {
+        font-size: 9px;
+      }
+
+      #pkl-gallery-app .pg-footer {
+        font-size: 9px;
+        margin-top: 22px;
+        padding-top: 13px;
+      }
+
+      #pkl-gallery-app .pg-lightbox {
+        padding: 55px 42px 65px;
+      }
+
+      #pkl-gallery-app .pg-lb-prev,
+      #pkl-gallery-app .pg-lb-next {
+        width: 35px;
+        height: 35px;
+      }
+
+      #pkl-gallery-app .pg-lb-close {
+        width: 38px;
+        height: 38px;
+      }
+
+      #pkl-gallery-app .pg-lb-caption {
+        font-size: 10px;
+      }
+    }
+
+    @media(max-width: 360px) {
+      #pkl-gallery-app .pg-container {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      #pkl-gallery-app .pg-stat {
+        padding: 8px 5px;
+      }
+
+      #pkl-gallery-app .pg-stat strong {
+        font-size: 15px;
+      }
+
+      #pkl-gallery-app .pg-stat span {
+        font-size: 8px;
+      }
+
+      #pkl-gallery-app .pg-item-info strong {
+        font-size: 8px;
+      }
+    }
+  </style>
+
+  <div class="pg-container">
+
+    <div class="pg-source-wrap">
+      <a class="pg-source-link"
+         href="https://ahmadrijaniofficial.blogspot.com/2026/09/HASIL.html"
+         target="_blank" rel="noopener noreferrer">
+        <span class="pg-source-icon" aria-hidden="true">↗</span>
+        Buka sumber asli
+      </a>
+    </div>
+
+    <header class="pg-hero">
+      <div class="pg-hero-content">
+        <span class="pg-eyebrow">PKL DOCUMENTATION</span>
+        <h2>Hasil Karya &amp;<br>Desain</h2>
+        <p>
+          Kumpulan hasil pekerjaan, dokumentasi desain,
+          dan berbagai karya selama kegiatan Praktik Kerja Lapangan.
+        </p>
+      </div>
+    </header>
+
+    <section class="pg-stats">
+      <div class="pg-stat">
+        <strong id="pg-total">--</strong>
+        <span>Total desain</span>
+      </div>
+      <div class="pg-stat">
+        <strong id="pg-files-total">--</strong>
+        <span>File tambahan</span>
+      </div>
+      <div class="pg-stat">
+        <strong>2026</strong>
+        <span>Tahun dokumentasi</span>
+      </div>
+    </section>
+
+    <div class="pg-toolbar">
+      <div class="pg-heading">
+        <h3>Galeri Desain</h3>
+        <p id="pg-subtitle">Dokumentasi hasil pekerjaan</p>
+      </div>
+
+      <label class="pg-search">
+        <span>⌕</span>
+        <input id="pg-search-input" type="search"
+          placeholder="Cari desain...">
+      </label>
+    </div>
+
+    <div id="pg-content">
+      <div class="pg-loading">
+        <div class="pg-spinner"></div><br>
+        Memuat koleksi gambar...
+      </div>
+    </div>
+
+    <div id="pg-files-section" class="pg-files" hidden>
+      <h3>File Desain Lainnya</h3>
+      <div id="pg-files"></div>
+    </div>
+
+    <div class="pg-footer">
+      DOKUMENTASI PKL · GITHUB PAGES
+    </div>
+
+  </div>
+
+  <div class="pg-lightbox" id="pg-lightbox">
+    <button class="pg-lb-close" type="button" aria-label="Tutup">×</button>
+    <button class="pg-lb-prev" type="button" aria-label="Sebelumnya">‹</button>
+    <img id="pg-lb-image" src="" alt="Preview desain">
+    <button class="pg-lb-next" type="button" aria-label="Berikutnya">›</button>
+    <div class="pg-lb-caption" id="pg-lb-caption"></div>
+  </div>
+
+  <script>
+  (function () {
+    const app = document.getElementById("pkl-gallery-app");
+    if (!app) return;
+
+    const content = app.querySelector("#pg-content");
+    const search = app.querySelector("#pg-search-input");
+    const lightbox = app.querySelector("#pg-lightbox");
+    const lbImage = app.querySelector("#pg-lb-image");
+    const lbCaption = app.querySelector("#pg-lb-caption");
+
+    const blogUrl = "https://ahmadrijaniofficial.blogspot.com";
+    const targetPath = "/2026/09/hasil.html";
+
+    let images = [];
+    let filteredImages = [];
+    let activeIndex = 0;
+
+    function showError(message) {
+      content.innerHTML =
+        '<div class="pg-error">' + message + '</div>';
+    }
+
+    function safeUrl(value) {
+      try {
+        const url = new URL(value, blogUrl);
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          return "";
+        }
+        return url.href;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function imageKey(url) {
+      return url
+        .replace(/\/s\d+(-c)?\//g, "/s1600/")
+        .replace(/=s\d+(-c)?$/g, "=s1600")
+        .split("?")[0];
+    }
+
+    function getPost(data) {
+      const entries = data.feed && data.feed.entry
+        ? data.feed.entry : [];
+
+      return entries.find(entry => {
+        const alternate = (entry.link || []).find(
+          item => item.rel === "alternate"
+        );
+
+        if (!alternate) return false;
+
+        try {
+          return new URL(alternate.href).pathname
+            .toLowerCase().replace(/\/+$/, "") === targetPath;
+        } catch (e) {
+          return false;
+        }
+      });
+    }
+
+    function extractContent(post) {
+      const html = post.content && post.content.$t
+        ? post.content.$t
+        : post.summary && post.summary.$t
+          ? post.summary.$t : "";
+
+      if (!html) {
+        showError("Isi artikel tidak tersedia dari sumber asli.");
+        return;
+      }
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const seen = new Set();
+      images = [];
+
+      doc.querySelectorAll("img").forEach((img, index) => {
+        const rawSrc =
+          img.getAttribute("data-original-src") ||
+          img.getAttribute("data-src") ||
+          img.getAttribute("src");
+
+        const src = safeUrl(rawSrc);
+        if (!src) return;
+
+        const parentLink = img.closest("a[href]");
+        const linkedUrl = parentLink
+          ? safeUrl(parentLink.getAttribute("href"))
+          : "";
+
+        const fullImageUrl = linkedUrl &&
+          /blogger\.googleusercontent\.com$/i.test(
+            new URL(linkedUrl).hostname
+          ) ? linkedUrl : src;
+
+        const key = imageKey(src);
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        images.push({
+          src: src,
+          full: fullImageUrl || src,
+          name: img.getAttribute("alt") || "Desain " + (images.length + 1),
+          number: images.length + 1
+        });
+      });
+
+      displayImages(images);
+
+      const pdfFiles = [];
+      const seenFiles = new Set();
+
+      doc.querySelectorAll("a[href]").forEach(a => {
+        const href = safeUrl(a.getAttribute("href"));
+        if (!href) return;
+
+        try {
+          if (!new URL(href).pathname.toLowerCase().endsWith(".pdf")) {
+            return;
+          }
+
+          if (seenFiles.has(href)) return;
+          seenFiles.add(href);
+
+          pdfFiles.push({
+            href,
+            name: a.textContent.trim() ||
+              decodeURIComponent(
+                new URL(href).pathname.split("/").pop()
+              )
+          });
+        } catch (e) {}
+      });
+
+      displayFiles(pdfFiles);
+    }
+
+    function displayImages(list) {
+      filteredImages = list;
+      app.querySelector("#pg-total").textContent = images.length;
+      app.querySelector("#pg-subtitle").textContent =
+        list.length + " desain ditampilkan";
+
+      if (!list.length) {
+        content.innerHTML =
+          '<div class="pg-empty">Tidak ada gambar yang ditemukan.</div>';
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "pg-grid";
+
+      list.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "pg-item";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pg-image-button";
+        button.setAttribute("aria-label", "Lihat " + item.name);
+
+        const wrap = document.createElement("div");
+        wrap.className = "pg-image-wrap";
+
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.name;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const zoom = document.createElement("span");
+        zoom.className = "pg-zoom";
+        zoom.textContent = "+";
+
+        wrap.appendChild(img);
+        button.appendChild(wrap);
+        button.appendChild(zoom);
+
+        button.addEventListener("click", () => openLightbox(item));
+
+        const info = document.createElement("div");
+        info.className = "pg-item-info";
+
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+
+        const number = document.createElement("span");
+        number.className = "pg-number";
+        number.textContent = "#" + String(item.number).padStart(2, "0");
+
+        info.appendChild(title);
+        info.appendChild(number);
+        card.appendChild(button);
+        card.appendChild(info);
+        grid.appendChild(card);
+      });
+
+      content.replaceChildren(grid);
+    }
+
+    function displayFiles(files) {
+      const section = app.querySelector("#pg-files-section");
+      const holder = app.querySelector("#pg-files");
+
+      holder.replaceChildren();
+      app.querySelector("#pg-files-total").textContent = files.length;
+      section.hidden = files.length === 0;
+
+      files.forEach(file => {
+        const a = document.createElement("a");
+        a.className = "pg-file";
+        a.href = file.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const icon = document.createElement("span");
+        icon.className = "pg-file-icon";
+        icon.textContent = "PDF";
+
+        const info = document.createElement("span");
+        info.className = "pg-file-info";
+
+        const title = document.createElement("strong");
+        title.textContent = file.name;
+
+        const subtitle = document.createElement("small");
+        subtitle.textContent = "Dokumen PDF · Buka file";
+
+        info.appendChild(title);
+        info.appendChild(subtitle);
+
+        const arrow = document.createElement("span");
+        arrow.className = "pg-arrow";
+        arrow.textContent = "›";
+
+        a.appendChild(icon);
+        a.appendChild(info);
+        a.appendChild(arrow);
+        holder.appendChild(a);
+      });
+    }
+
+    function openLightbox(item) {
+      activeIndex = filteredImages.indexOf(item);
+      updateLightbox();
+      lightbox.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateLightbox() {
+      const item = filteredImages[activeIndex];
+      if (!item) return;
+
+      lbImage.src = item.full;
+      lbImage.alt = item.name;
+      lbCaption.textContent =
+        item.name + " · " + (activeIndex + 1) +
+        " / " + filteredImages.length;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("active");
+      document.body.style.overflow = "";
+      lbImage.src = "";
+    }
+
+    function navigate(direction) {
+      if (!filteredImages.length) return;
+
+      activeIndex =
+        (activeIndex + direction + filteredImages.length) %
+        filteredImages.length;
+
+      updateLightbox();
+    }
+
+    app.querySelector(".pg-lb-close")
+      .addEventListener("click", closeLightbox);
+
+    app.querySelector(".pg-lb-prev")
+      .addEventListener("click", () => navigate(-1));
+
+    app.querySelector(".pg-lb-next")
+      .addEventListener("click", () => navigate(1));
+
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!lightbox.classList.contains("active")) return;
+
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") navigate(-1);
+      if (e.key === "ArrowRight") navigate(1);
+    });
+
+    search.addEventListener("input", () => {
+      const keyword = search.value.toLowerCase().trim();
+
+      const result = images.filter(item =>
+        item.name.toLowerCase().includes(keyword) ||
+        String(item.number).includes(keyword)
+      );
+
+      displayImages(result);
+    });
+
+    function loadFeed() {
+      const callbackName =
+        "pklGalleryCallback_" + Date.now();
+
+      const script = document.createElement("script");
+      let completed = false;
+
+      window[callbackName] = function(data) {
+        if (completed) return;
+        completed = true;
+
+        try {
+          const post = getPost(data);
+
+          if (!post) {
+            showError("Artikel sumber tidak ditemukan. Periksa alamat sumber asli.");
+            return;
+          }
+
+          extractContent(post);
+        } catch (error) {
+          console.error(error);
+          showError("Terjadi kesalahan saat membaca artikel.");
+        } finally {
+          delete window[callbackName];
+          script.remove();
+        }
+      };
+
+      script.src =
+        blogUrl +
+        "/feeds/posts/default?alt=json-in-script" +
+        "&max-results=500" +
+        "&callback=" + callbackName;
+
+      script.onerror = function() {
+        if (completed) return;
+        completed = true;
+
+        delete window[callbackName];
+        script.remove();
+
+        showError(
+          "Gagal mengambil data sumber. Periksa koneksi internet " +
+          "dan pastikan sumber asli dapat diakses."
+        );
+      };
+
+      document.body.appendChild(script);
+    }
+
+    loadFeed();
+  })();
+  </script>
+</div>
+</body>
+</html>

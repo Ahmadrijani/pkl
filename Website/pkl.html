@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -94,6 +95,7 @@ h2{margin:0 0 12px;font-size:25px}
 </style>
 </head>
 <body>
+
 <main class="container" id="halamanUtama">
     <h2>Dokumen PKL</h2>
     <p class="deskripsi">Silakan pilih dokumen PKL yang ingin dibuka.</p>
@@ -112,6 +114,13 @@ h2{margin:0 0 12px;font-size:25px}
         data-nama="Sidang PKL Versi 1"
         data-jenis="html">
         Buka Sidang PKL Versi 1
+    </button>
+
+    <button type="button" class="tombol-pdf"
+        data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/presentasi-2.html"
+        data-nama="Sidang PKL Versi 2"
+        data-jenis="html">
+        Buka Sidang PKL Versi 2
     </button>
 
     <div class="catatan">
@@ -160,7 +169,8 @@ h2{margin:0 0 12px;font-size:25px}
 <div class="notifikasi" id="notifikasi" role="status" aria-live="polite"></div>
 
 <script>
-// Password hanya menjadi pengunci tampilan di sisi browser, bukan keamanan server.
+// Password hanya menjadi pengunci tampilan di sisi browser,
+// bukan keamanan server.
 const KATA_SANDI = "GAK TAU";
 
 let sedangMemuat = false;
@@ -182,7 +192,9 @@ function tampilkanNotifikasi(pesan){
     notifikasi.textContent = pesan;
     notifikasi.classList.add("tampil");
     clearTimeout(timerNotifikasi);
-    timerNotifikasi = setTimeout(()=>notifikasi.classList.remove("tampil"),3500);
+    timerNotifikasi = setTimeout(
+        ()=>notifikasi.classList.remove("tampil"),3500
+    );
 }
 
 function formatUkuran(bytes){
@@ -214,8 +226,10 @@ function mintaPassword(dokumen){
     halamanLoading.style.display = "none";
     halamanPassword.style.display = "block";
     document.title = "Password Dokumen PKL";
+
     document.getElementById("deskripsiPassword").textContent =
         "Masukkan password untuk membuka " + dokumen.nama + ".";
+
     inputPassword.value = "";
     pesanPassword.textContent = "";
     setTimeout(()=>inputPassword.focus(),50);
@@ -226,27 +240,40 @@ function tampilkanHalamanLoading(nama){
     halamanUtama.style.display = "none";
     halamanLoading.style.display = "block";
     document.title = "Memuat " + nama + "...";
+
     document.getElementById("ikonLoading").style.display = "block";
-    document.getElementById("judulLoading").textContent = "Sedang mengunduh " + nama;
+    document.getElementById("judulLoading").textContent =
+        "Sedang mengunduh " + nama;
+
     document.getElementById("pesanLoading").textContent =
         "Dokumen sedang diunduh agar bisa dibuka dengan lancar.";
+
     document.getElementById("pesanSabar").style.display = "block";
-    document.getElementById("pesanSabar").textContent = "Sabar ya, masih loading...";
+    document.getElementById("pesanSabar").textContent =
+        "Sabar ya, masih loading...";
+
     document.getElementById("trackLoading").style.display = "block";
     document.getElementById("errorLoading").style.display = "none";
     document.getElementById("aksiError").style.display = "none";
+
     perbaruiLoading(0,"Menghubungkan ke server...",true);
 }
 
 function tampilkanError(pesan){
     document.getElementById("ikonLoading").style.display = "none";
-    document.getElementById("judulLoading").textContent = "Download belum berhasil";
-    document.getElementById("pesanLoading").textContent = "Maaf, dokumen belum dapat dimuat.";
+    document.getElementById("judulLoading").textContent =
+        "Download belum berhasil";
+
+    document.getElementById("pesanLoading").textContent =
+        "Maaf, dokumen belum dapat dimuat.";
+
     document.getElementById("pesanSabar").style.display = "none";
     document.getElementById("trackLoading").style.display = "none";
+
     const error = document.getElementById("errorLoading");
     error.textContent = pesan;
     error.style.display = "block";
+
     tautanLangsung.href = urlPDFAktif;
     document.getElementById("aksiError").style.display = "block";
     document.title = "Gagal Memuat Dokumen";
@@ -254,9 +281,11 @@ function tampilkanError(pesan){
 
 async function muatPDF(url,nama){
     if(sedangMemuat) return;
+
     sedangMemuat = true;
     pengendaliDownload = new AbortController();
     urlPDFAktif = url;
+
     tampilkanHalamanLoading(nama);
     tampilkanNotifikasi("Download " + nama + " dimulai.");
 
@@ -265,7 +294,10 @@ async function muatPDF(url,nama){
             cache:"no-cache",
             signal:pengendaliDownload.signal
         });
-        if(!response.ok) throw new Error("Server mengirim status " + response.status + ".");
+
+        if(!response.ok){
+            throw new Error("Server mengirim status " + response.status + ".");
+        }
 
         const ukuran = Number(response.headers.get("Content-Length")) || 0;
         let blob;
@@ -278,19 +310,33 @@ async function muatPDF(url,nama){
             while(true){
                 const hasil = await reader.read();
                 if(hasil.done) break;
+
                 chunks.push(hasil.value);
                 diterima += hasil.value.byteLength;
 
                 if(ukuran > 0){
-                    const persen = Math.min(99,Math.round((diterima/ukuran)*100));
-                    perbaruiLoading(persen,persen + "% • " + formatUkuran(diterima) + " / " + formatUkuran(ukuran));
+                    const persen = Math.min(
+                        99,Math.round((diterima/ukuran)*100)
+                    );
+
+                    perbaruiLoading(
+                        persen,
+                        persen + "% • " + formatUkuran(diterima) +
+                        " / " + formatUkuran(ukuran)
+                    );
                 }else{
-                    perbaruiLoading(0,formatUkuran(diterima) + " diterima • Dokumen masih dimuat",true);
+                    perbaruiLoading(
+                        0,
+                        formatUkuran(diterima) +
+                        " diterima • Dokumen masih dimuat",
+                        true
+                    );
                 }
             }
 
             blob = new Blob(chunks,{
-                type:response.headers.get("Content-Type") || "application/pdf"
+                type:response.headers.get("Content-Type") ||
+                "application/pdf"
             });
         }else{
             perbaruiLoading(0,"Sabar ya, masih loading...",true);
@@ -298,19 +344,32 @@ async function muatPDF(url,nama){
         }
 
         perbaruiLoading(100,"100% • Download selesai");
+
         document.getElementById("ikonLoading").style.display = "none";
         document.getElementById("judulLoading").textContent = "Download selesai";
-        document.getElementById("pesanLoading").textContent = nama + " sedang dibuka di tab ini...";
-        document.getElementById("pesanSabar").textContent = "Selesai. Membuka dokumen...";
+        document.getElementById("pesanLoading").textContent =
+            nama + " sedang dibuka di tab ini...";
+
+        document.getElementById("pesanSabar").textContent =
+            "Selesai. Membuka dokumen...";
+
         document.title = "Membuka " + nama + "...";
         tampilkanNotifikasi("Download selesai. Membuka " + nama + ".");
 
         const objectURL = URL.createObjectURL(blob);
         window.location.replace(objectURL);
+
     }catch(error){
         if(error.name === "AbortError") return;
-        tampilkanError(error.message || "Terjadi kesalahan saat mengunduh dokumen.");
-        tampilkanNotifikasi("Download gagal. Lihat pemberitahuan pada halaman.");
+
+        tampilkanError(
+            error.message || "Terjadi kesalahan saat mengunduh dokumen."
+        );
+
+        tampilkanNotifikasi(
+            "Download gagal. Lihat pemberitahuan pada halaman."
+        );
+
         sedangMemuat = false;
         pengendaliDownload = null;
     }
@@ -318,22 +377,27 @@ async function muatPDF(url,nama){
 
 function bukaDokumenTerpilih(){
     if(!dokumenTerpilih) return;
+
     const dokumen = dokumenTerpilih;
     dokumenTerpilih = null;
 
     if(dokumen.jenis === "pdf"){
         muatPDF(dokumen.url,dokumen.nama);
     }else{
-        // Halaman HTML dibuka langsung agar alamat dan resource relatifnya tetap normal.
-        tampilkanNotifikasi("Password benar. Membuka " + dokumen.nama + "...");
+        tampilkanNotifikasi(
+            "Password benar. Membuka " + dokumen.nama + "..."
+        );
+
         window.location.assign(dokumen.url);
     }
 }
 
 function batalkanDownload(){
     if(pengendaliDownload) pengendaliDownload.abort();
+
     pengendaliDownload = null;
     sedangMemuat = false;
+
     kembaliKeDaftar();
     tampilkanNotifikasi("Download dibatalkan.");
 }
@@ -350,21 +414,30 @@ document.querySelectorAll(".tombol-pdf").forEach(tombol=>{
 
 document.getElementById("formPassword").addEventListener("submit",event=>{
     event.preventDefault();
+
     if(inputPassword.value === KATA_SANDI){
         bukaDokumenTerpilih();
     }else{
-        pesanPassword.textContent = "Password salah. Silakan coba lagi.";
+        pesanPassword.textContent =
+            "Password salah. Silakan coba lagi.";
+
         inputPassword.value = "";
         inputPassword.focus();
     }
 });
 
-document.getElementById("tombolBatalPassword").addEventListener("click",kembaliKeDaftar);
-document.getElementById("tombolBatal").addEventListener("click",batalkanDownload);
+document.getElementById("tombolBatalPassword")
+    .addEventListener("click",kembaliKeDaftar);
+
+document.getElementById("tombolBatal")
+    .addEventListener("click",batalkanDownload);
+
 tombolKembali.addEventListener("click",()=>{
     if(pengendaliDownload) pengendaliDownload.abort();
+
     pengendaliDownload = null;
     sedangMemuat = false;
+
     kembaliKeDaftar();
 });
 </script>

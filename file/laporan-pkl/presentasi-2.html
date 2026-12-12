@@ -1810,7 +1810,32 @@ h1,h2,h3,.card strong,.showcase-card strong,.kicker,.pill,.product-chip{
 #identity-gate.opening .identity-curtain.right{transform:translateX(102%);}
 @keyframes fingerprintPulse{0%{transform:scale(.93);opacity:.8}100%{transform:scale(1.2);opacity:0}}
 @keyframes fingerprintScan{from{filter:brightness(.8);transform:scale(.95)}to{filter:brightness(1.5);transform:scale(1.08)}}
-@media(max-width:560px){.identity-terminal{padding:25px 18px;border-radius:18px}.fingerprint-button{width:148px;height:148px}.fingerprint-button i{font-size:54px}.access-success h2{font-size:clamp(31px,9vw,47px)}.access-success strong{font-size:clamp(38px,11vw,64px)}}
+.opening-settings{display:grid;gap:8px;margin:16px 0 4px;text-align:left;}
+.opening-timer-toggle,.opening-switch-row{min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(98,255,143,.25);border-radius:11px;background:#07170d;color:#e5ffeb;}
+.opening-timer-toggle{width:100%;text-align:left;cursor:pointer;}
+.opening-timer-toggle>i{flex:0 0 22px;color:#79ffa0;font-size:17px;text-align:center;}
+.opening-timer-toggle>span,.opening-switch-row>span:first-child{display:grid;gap:3px;min-width:0;flex:1;}
+.opening-timer-toggle strong,.opening-switch-row strong{font-size:11px;line-height:1.25;letter-spacing:.04em;}
+.opening-timer-toggle small,.opening-switch-row small{color:#91cda1;font-size:9px;line-height:1.3;}
+.opening-setting-pill{flex:0 0 auto;min-width:33px;padding:5px 7px;border-radius:7px;background:#126b35;color:#d8ffe2;font-size:9px;text-align:center;}
+.opening-timer-toggle[aria-pressed="false"] .opening-setting-pill{background:#642c26;color:#ffe0db;}
+.opening-timer-toggle[aria-pressed="false"]>i{color:#ff9b8c;}
+.opening-switch-row{cursor:pointer;}
+.opening-switch{position:relative;display:inline-flex;flex:0 0 38px;width:38px;height:22px;}
+.opening-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.opening-switch i{position:absolute;inset:0;border-radius:30px;background:#4b554e;pointer-events:none;transition:background .15s ease;}
+.opening-switch i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s ease;}
+.opening-switch input:checked+i{background:#159447;}
+.opening-switch input:checked+i:after{transform:translateX(16px);}
+.opening-switch input:focus-visible+i{outline:2px solid #b9ffca;outline-offset:3px;}
+.opening-switch-row>.opening-setting-pill{display:none;}
+#identity-gate.fingerprint-animation-off .fingerprint-button:before,
+#identity-gate.fingerprint-animation-off .fingerprint-button:after,
+#identity-gate.fingerprint-animation-off.scanning .fingerprint-button i,
+#identity-gate.fingerprint-animation-off.scanning .fingerprint-button .fingerprint-scanline{animation:none!important;}
+#identity-gate.fingerprint-animation-off .fingerprint-button .fingerprint-scanline{display:none!important;}
+#identity-gate.fingerprint-animation-off.scanning .fingerprint-button i{filter:none!important;}
+@media(max-width:560px){.identity-terminal{padding:25px 18px;border-radius:18px}.opening-settings{gap:6px;margin-top:12px}.opening-timer-toggle,.opening-switch-row{padding:9px 10px}.opening-timer-toggle strong,.opening-switch-row strong{font-size:10px}.opening-timer-toggle small,.opening-switch-row small{font-size:8px}.fingerprint-button{width:148px;height:148px}.fingerprint-button i{font-size:54px}.access-success h2{font-size:clamp(31px,9vw,47px)}.access-success strong{font-size:clamp(38px,11vw,64px)}}
 @media(prefers-reduced-motion:reduce){.fingerprint-button:before,.fingerprint-button:after{animation:none!important}.identity-curtain{transition-duration:.35s!important}}
 
 
@@ -3084,12 +3109,21 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
 /* Tampilan khusus ponsel: sederhana, ringan, tanpa efek kaca. */
 @media (max-width:700px){
  html,body,#stage{width:100%;height:100%;min-height:100%;overflow:hidden;}
+ #identity-gate{perspective:none!important;transition:none!important;}
+ #identity-gate .identity-curtain,#identity-gate #matrix-canvas,#identity-gate .identity-vignette,
+ #identity-gate .identity-terminal,#identity-gate .access-success{transition:none!important;}
+ #identity-gate.opening .identity-curtain{animation:none!important;transform:none!important;opacity:0!important;}
+ #identity-gate.opening #matrix-canvas,#identity-gate.opening .identity-vignette{filter:none!important;opacity:0!important;}
+ #identity-gate.scanning .identity-terminal,#identity-gate.scanning .identity-terminal:after{animation:none!important;}
+ #identity-gate.accepted .identity-terminal,#identity-gate.accepted .access-success,#identity-gate.accepted .identity-vignette{animation:none!important;}
+
  #stage{background:linear-gradient(145deg,#17110d,#24170f 58%,#100d0b)!important;}
  #stage:before,#stage:after{display:none!important;animation:none!important;filter:none!important;}
- .slide{padding:22px 17px 104px!important;overflow-x:hidden!important;}
- .slide.active{animation:mobileSlideIn .28s ease-out both!important;filter:none!important;}
- @keyframes mobileSlideIn{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}
- .reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;}
+ .slide{padding:22px 17px 104px!important;overflow-x:hidden!important;transition:none!important;}
+ .slide.active{animation:none!important;filter:none!important;}
+ .slide .reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important;}
+ #glass-transition,#glass-transition.playing{display:none!important;visibility:hidden!important;opacity:0!important;animation:none!important;}
+ #slides .slide,.slide.active,.slide.leaving-out,.slide.collision-out,.slide.collision-in{animation:none!important;transition:none!important;transform:none!important;filter:none!important;}
  .info-card,.card,.showcase-card,.qr-card,.branches-map-figure,.asset-panel,.overview-panel{
    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
    box-shadow:0 5px 18px rgba(0,0,0,.18)!important;
@@ -3529,6 +3563,23 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
 <p>Verifikasi akses presentasi sebelum memulai. Ketik nama presenter, lalu sentuh ikon sidik jari di tengah layar.</p>
 <label class="identity-input-label" for="presenter-name">IDENTITAS PRESENTER</label>
 <input autocomplete="name" id="presenter-name" maxlength="40" placeholder="Masukkan nama Anda" spellcheck="false" type="text" value="AHMAD RIJANI"/>
+<div class="opening-settings" aria-label="Pengaturan awal presentasi">
+  <button aria-pressed="true" class="opening-timer-toggle" id="opening-timer-toggle" type="button">
+    <i aria-hidden="true" class="fa-solid fa-stopwatch"></i>
+    <span><strong id="opening-timer-state">TIMER PRESENTASI: ON</strong><small>Ketuk untuk mematikan timer</small></span>
+    <b class="opening-setting-pill" id="opening-timer-pill">ON</b>
+  </button>
+  <label class="opening-switch-row" for="fingerprint-animation-toggle">
+    <span><strong>Animasi sidik jari</strong><small>Efek scan pada ikon sidik jari</small></span>
+    <span class="opening-switch"><input checked id="fingerprint-animation-toggle" type="checkbox"/><i aria-hidden="true"></i></span>
+    <b class="opening-setting-pill">ON</b>
+  </label>
+  <label class="opening-switch-row" for="ready-animation-toggle">
+    <span><strong>Animasi BERSIAP 3–2–1</strong><small>Hitung mundur sebelum timer berjalan</small></span>
+    <span class="opening-switch"><input checked id="ready-animation-toggle" type="checkbox"/><i aria-hidden="true"></i></span>
+    <b class="opening-setting-pill">ON</b>
+  </label>
+</div>
 <button aria-label="Sentuh ikon sidik jari untuk membuka presentasi" class="fingerprint-button" id="fingerprint-activate" type="button">
 <span aria-hidden="true" class="fingerprint-scanline"></span>
 <i aria-hidden="true" class="fa-solid fa-fingerprint"></i>
@@ -3574,6 +3625,11 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
   const identityGate=document.getElementById('identity-gate');
   const presenterNameInput=document.getElementById('presenter-name');
   const fingerprintButton=document.getElementById('fingerprint-activate');
+  const openingTimerToggle=document.getElementById('opening-timer-toggle');
+  const openingTimerState=document.getElementById('opening-timer-state');
+  const openingTimerPill=document.getElementById('opening-timer-pill');
+  const fingerprintAnimationToggle=document.getElementById('fingerprint-animation-toggle');
+  const readyAnimationToggle=document.getElementById('ready-animation-toggle');
   const identityStatus=document.getElementById('identity-status');
   const presentationTimer=document.getElementById('presentation-timer');
   const presentationTimerValue=document.getElementById('presentation-timer-value');
@@ -3770,7 +3826,7 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
       const isCurrent=index===current;
       slide.classList.toggle('active',isCurrent);
       [...incomingEffects,...outgoingEffects,'leaving-out','collision-out','collision-in'].forEach(name=>slide.classList.remove(name));
-      if(isCurrent)slide.classList.add(transitionEffect);
+      if(isCurrent&&transitionEffect)slide.classList.add(transitionEffect);
       slide.setAttribute('aria-hidden',isCurrent?'false':'true');
       if(isCurrent){
         slide.querySelectorAll('.reveal').forEach(el=>{
@@ -3817,6 +3873,14 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
 
   function go(index){
     if(locked||index<0||index>=slides.length||index===current)return;
+    // Di HP/perangkat sentuh, pindah slide langsung tanpa transisi, blur, maupun efek kaca.
+    if(window.matchMedia('(max-width:700px), (pointer: coarse)').matches){
+      current=index;
+      glassTransition.classList.remove('playing','bling-0','bling-1','bling-2','bling-3');
+      paint('');
+      locked=false;
+      return;
+    }
     locked=true;
     runGlassTransition(index);
   }
@@ -4010,55 +4074,92 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
     startMatrixRain();
   }
   let identitySequenceStarted=false;
+  let presentationTimerEnabled=true;
   let presentationTimerStartedAt=0;
   let presentationTimerInterval=null;
   let presentationTimerIntroStarted=false;
+  const isMobilePresentation=()=>window.matchMedia('(max-width:700px), (pointer: coarse)').matches;
+
+  function syncOpeningSettings(){
+    const timerOn=Boolean(presentationTimerEnabled);
+    openingTimerToggle.setAttribute('aria-pressed',String(timerOn));
+    openingTimerState.textContent=`TIMER PRESENTASI: ${timerOn?'ON':'OFF'}`;
+    openingTimerPill.textContent=timerOn?'ON':'OFF';
+    identityGate.classList.toggle('fingerprint-animation-off',!fingerprintAnimationToggle.checked);
+  }
+  openingTimerToggle.addEventListener('click',()=>{
+    presentationTimerEnabled=!presentationTimerEnabled;
+    syncOpeningSettings();
+  });
+  fingerprintAnimationToggle.addEventListener('change',syncOpeningSettings);
+  syncOpeningSettings();
+
   async function startPresentationTimer(){
+    if(!presentationTimerEnabled){
+      timerCountdown.hidden=true;
+      presentationTimer.hidden=true;
+      return;
+    }
     if(presentationTimerInterval!==null || presentationTimerIntroStarted)return;
     presentationTimerIntroStarted=true;
 
-    // Tampilkan urutan BERSIAP 3-2-1 di tengah layar sebelum timer bergerak.
-    timerCountdown.hidden=false;
-    for(const number of ['3','2','1']){
-      timerCountdown.dataset.step=number;
-      timerCountdownNumber.textContent=number;
-      timerCountdownNumber.classList.remove('count-pop');
-      void timerCountdownNumber.offsetWidth;
-      timerCountdownNumber.classList.add('count-pop');
-      await new Promise(resolve=>window.setTimeout(resolve,1000));
+    // Animasi BERSIAP aktif secara default; dapat dimatikan dari pengaturan awal.
+    if(readyAnimationToggle.checked){
+      timerCountdown.hidden=false;
+      for(const number of ['3','2','1']){
+        timerCountdown.dataset.step=number;
+        timerCountdownNumber.textContent=number;
+        timerCountdownNumber.classList.remove('count-pop');
+        // Animasi BERSIAP tetap aktif secara default, termasuk di HP.
+        void timerCountdownNumber.offsetWidth;
+        timerCountdownNumber.classList.add('count-pop');
+        await new Promise(resolve=>window.setTimeout(resolve,1000));
+      }
+      timerCountdown.hidden=true;
     }
-    timerCountdown.hidden=true;
 
-    // Timer dimunculkan besar di tengah, lalu mengecil dan berpindah ke kanan atas.
-    presentationTimer.style.left='50%';
-    presentationTimer.style.top='50%';
-    presentationTimer.style.right='auto';
-    presentationTimer.style.bottom='auto';
-    presentationTimer.style.transform='translate(-50%,-50%) scale(2.15)';
-    presentationTimer.style.transformOrigin='center center';
-    presentationTimer.hidden=false;
-    presentationTimer.classList.add('timer-intro-running');
+    // Di mobile timer langsung muncul di posisi akhir; desktop tetap memakai animasi pindah.
+    if(isMobilePresentation()){
+      presentationTimer.style.left='';
+      presentationTimer.style.top='';
+      presentationTimer.style.right='';
+      presentationTimer.style.bottom='';
+      presentationTimer.style.transform='';
+      presentationTimer.style.transformOrigin='';
+      presentationTimer.classList.remove('timer-intro-running');
+      presentationTimer.hidden=false;
+    }else{
+      // Timer dimunculkan besar di tengah, lalu mengecil dan berpindah ke kanan atas.
+      presentationTimer.style.left='50%';
+      presentationTimer.style.top='50%';
+      presentationTimer.style.right='auto';
+      presentationTimer.style.bottom='auto';
+      presentationTimer.style.transform='translate(-50%,-50%) scale(2.15)';
+      presentationTimer.style.transformOrigin='center center';
+      presentationTimer.hidden=false;
+      presentationTimer.classList.add('timer-intro-running');
 
-    const centerRect=presentationTimer.getBoundingClientRect();
-    presentationTimer.style.left='';
-    presentationTimer.style.top='';
-    presentationTimer.style.right='';
-    presentationTimer.style.bottom='';
-    presentationTimer.style.transform='';
-    presentationTimer.style.transformOrigin='top left';
-    const dockRect=presentationTimer.getBoundingClientRect();
-    const centerLeft=(window.innerWidth-centerRect.width)/2;
-    const centerTop=(window.innerHeight-centerRect.height)/2;
-    const moveX=centerLeft-dockRect.left;
-    const moveY=centerTop-dockRect.top;
-    const timerMotion=presentationTimer.animate([
-      {transform:`translate(${moveX}px,${moveY}px) scale(2.15)`,offset:0},
-      {transform:'translate(0px,0px) scale(1)',offset:1}
-    ],{duration:1900,easing:'cubic-bezier(.18,.72,.22,1)',fill:'both'});
-    try{await timerMotion.finished;}catch(_error){}
-    presentationTimer.style.transform='';
-    presentationTimer.style.transformOrigin='';
-    presentationTimer.classList.remove('timer-intro-running');
+      const centerRect=presentationTimer.getBoundingClientRect();
+      presentationTimer.style.left='';
+      presentationTimer.style.top='';
+      presentationTimer.style.right='';
+      presentationTimer.style.bottom='';
+      presentationTimer.style.transform='';
+      presentationTimer.style.transformOrigin='top left';
+      const dockRect=presentationTimer.getBoundingClientRect();
+      const centerLeft=(window.innerWidth-centerRect.width)/2;
+      const centerTop=(window.innerHeight-centerRect.height)/2;
+      const moveX=centerLeft-dockRect.left;
+      const moveY=centerTop-dockRect.top;
+      const timerMotion=presentationTimer.animate([
+        {transform:`translate(${moveX}px,${moveY}px) scale(2.15)`,offset:0},
+        {transform:'translate(0px,0px) scale(1)',offset:1}
+      ],{duration:1900,easing:'cubic-bezier(.18,.72,.22,1)',fill:'both'});
+      try{await timerMotion.finished;}catch(_error){}
+      presentationTimer.style.transform='';
+      presentationTimer.style.transformOrigin='';
+      presentationTimer.classList.remove('timer-intro-running');
+    }
 
     presentationTimerStartedAt=Date.now();
     const updatePresentationTimer=()=>{
@@ -4300,25 +4401,56 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
   const grids = [...slide.querySelectorAll('.activity-photo-grid')];
   if (!selector || !grids.length) return;
 
-  const storageKey = 'asia-print-pkl-photo-grid-columns-v1';
-  const applyGrid = (requested, save = false) => {
-    const count = Math.min(5, Math.max(1, Number.parseInt(requested, 10) || 4));
+  // HP memakai preferensi tersendiri: default 1 kolom, maksimal 2 kolom.
+  // Pengaturan desktop (1–5 kolom) tetap dipertahankan secara terpisah.
+  const desktopStorageKey = 'asia-print-pkl-photo-grid-columns-v1';
+  const mobileStorageKey = 'asia-print-pkl-photo-grid-columns-mobile-v2';
+  const isMobile = () => window.matchMedia('(max-width: 650px)').matches;
+  const readSetting = (key, fallback) => {
+    try { return window.localStorage.getItem(key) || fallback; } catch (error) { return fallback; }
+  };
+  const saveSetting = (key, value) => {
+    try { window.localStorage.setItem(key, String(value)); } catch (error) {
+      // Pengaturan tetap berlaku selama halaman ini terbuka jika penyimpanan tidak tersedia.
+    }
+  };
+
+  const updateAvailableOptions = (mobile) => {
+    [...selector.options].forEach((option) => {
+      option.hidden = mobile && Number(option.value) > 2;
+    });
+  };
+
+  const applyGrid = (requested, save = false, mobile = isMobile()) => {
+    const limit = mobile ? 2 : 5;
+    const fallback = mobile ? 1 : 4;
+    const count = Math.min(limit, Math.max(1, Number.parseInt(requested, 10) || fallback));
     grids.forEach((grid) => {
       grid.style.setProperty('grid-template-columns', `repeat(${count}, minmax(0, 1fr))`, 'important');
       grid.dataset.gridColumns = String(count);
     });
     selector.value = String(count);
-    if (save) {
-      try { window.localStorage.setItem(storageKey, String(count)); } catch (error) {
-        // The selected layout still works for this session if browser storage is unavailable.
-      }
-    }
+    if (save) saveSetting(mobile ? mobileStorageKey : desktopStorageKey, count);
   };
 
-  let savedGrid = '4';
-  try { savedGrid = window.localStorage.getItem(storageKey) || '4'; } catch (error) {}
-  applyGrid(savedGrid, false);
-  selector.addEventListener('change', () => applyGrid(selector.value, true));
+  const syncGridForDevice = () => {
+    const mobile = isMobile();
+    updateAvailableOptions(mobile);
+    const key = mobile ? mobileStorageKey : desktopStorageKey;
+    const fallback = mobile ? '1' : readSetting(desktopStorageKey, '4');
+    applyGrid(readSetting(key, fallback), false, mobile);
+  };
+
+  syncGridForDevice();
+  selector.addEventListener('change', () => applyGrid(selector.value, true, isMobile()));
+  let lastMobileState = isMobile();
+  window.addEventListener('resize', () => {
+    const currentMobileState = isMobile();
+    if (currentMobileState !== lastMobileState) {
+      lastMobileState = currentMobileState;
+      syncGridForDevice();
+    }
+  }, { passive: true });
 })();
 </script>
 
@@ -4369,12 +4501,16 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
   const gate = document.getElementById('asset-gate');
   const isReady = () => !gate || gate.hidden;
   const isInteractive = (target) => Boolean(target && target.closest && target.closest(ignoredTargets));
+  const isMobileInput = () => window.matchMedia('(max-width: 650px), (pointer: coarse)').matches;
   stage.addEventListener('click', (event) => {
+    // Ketuk area slide di HP tidak lagi memindahkan halaman; gunakan tombol dock.
+    if (isMobileInput()) return;
     if (event.button !== 0 || !isReady() || isInteractive(event.target)) return;
     if (!event.target.closest('#slides .slide')) return;
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
   });
   stage.addEventListener('contextmenu', (event) => {
+    if (isMobileInput()) return;
     if (!isReady() || isInteractive(event.target) || !event.target.closest('#slides .slide')) return;
     event.preventDefault();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
@@ -4461,5 +4597,67 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
   #dock-hide{width:23px!important;min-width:23px!important;flex-basis:23px!important;height:27px!important;}
 }
 </style>
+
+
+<style id="mobile-slide-grid-typography-and-safe-tap">
+/* Khusus HP: Slide 2 dibatasi ke 1 atau 2 kolom; pilihan awal 1 kolom. */
+@media (max-width:650px){
+  .combined-work-slide .activity-photo-grid{
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+  }
+  .combined-work-slide .photo-grid-settings select option:nth-child(n+3){display:none!important;}
+
+  /* Ukuran teks mengikuti lebar layar agar judul dan isi tidak terpotong. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  #slides .slide{font-size:clamp(13px,3.6vw,16px);}
+  #slides .slide h1{font-size:clamp(29px,8.2vw,47px)!important;line-height:1.06!important;overflow-wrap:anywhere;}
+  #slides .slide h2{font-size:clamp(25px,7vw,39px)!important;line-height:1.1!important;overflow-wrap:anywhere;}
+  #slides .slide h3{font-size:clamp(17px,4.8vw,24px)!important;line-height:1.18!important;overflow-wrap:anywhere;}
+  #slides .slide h4{font-size:clamp(15px,4.2vw,20px)!important;line-height:1.2!important;overflow-wrap:anywhere;}
+  #slides .slide :is(p,li,.bodycopy,.hero-sub,.big-quote,.summary-intro,.activity-group-description){
+    font-size:clamp(12px,3.55vw,15.5px)!important;
+    line-height:1.48!important;
+    overflow-wrap:anywhere;
+  }
+  #slides .slide :is(.kicker,.compact-card-heading small,.photo-caption,.footer-note,.muted,.activity-photo-card span,.compact-fact-grid small){
+    font-size:clamp(10px,2.8vw,12px)!important;
+    line-height:1.35!important;
+  }
+  #slides .slide :is(.card strong,.activity-photo-card strong,.summary-card strong,.compact-fact-grid strong,.product-chip,.pill){
+    font-size:clamp(12px,3.5vw,15px)!important;
+    line-height:1.25!important;
+    overflow-wrap:anywhere;
+  }
+  #slides .slide :is(div,article,section,aside,figure){min-width:0;}
+  #slides .slide :is(p,li,span,strong,b,em,a,label,small){overflow-wrap:anywhere;}
+  #slides .slide img{max-width:100%;}
+}
+</style>
+
+
+<style id="mobile-no-slide-motion-final">
+/* HP: hentikan efek perpindahan/transisi slide untuk menghemat baterai dan menghindari gerakan visual.
+   Animasi sidik jari dan BERSIAP tetap dikendalikan oleh sakelar di layar awal. */
+@media (max-width:700px), (pointer:coarse){
+  #slides .slide, #slides .slide *,
+  #stage .slide, #stage .slide *{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  #slides .slide.active, #slides .slide.leaving-out,
+  #slides .slide.collision-out, #slides .slide.collision-in{
+    transform:none!important;filter:none!important;
+  }
+  #stage .ambient-scene, #stage .ambient-scene *,
+  #stage .ambient-orb, #stage .ambient-beam,
+  #stage .ambient-ring, #stage .ambient-stardust, #stage .ambient-star{
+    display:none!important;animation:none!important;filter:none!important;
+  }
+  #glass-transition, #glass-transition *{display:none!important;animation:none!important;transition:none!important;}
+}
+</style>
+
 </body>
 </html>

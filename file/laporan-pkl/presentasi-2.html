@@ -3169,6 +3169,133 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
 @media(prefers-reduced-motion:reduce){.slide.active{animation:none!important;}}
 </style>
 
+\n<style id="slide-2-mobile-fluid-typography">
+/* Slide 2: ukuran teks benar-benar mengikuti lebar layar ponsel. */
+@media (max-width:700px){
+  .combined-work-slide{
+    --s2-title:clamp(26px,7.3vw,42px);
+    --s2-intro:clamp(13px,3.7vw,16px);
+    --s2-section:clamp(17px,4.5vw,22px);
+    --s2-card-title:clamp(14px,4vw,17px);
+    --s2-card-body:clamp(12.5px,3.55vw,15px);
+    --s2-photo-label:clamp(11.5px,3.25vw,14px);
+    --s2-kicker:clamp(10px,2.8vw,12px);
+  }
+  .combined-work-slide,
+  .combined-work-slide *{min-width:0;}
+  .combined-work-slide>h2,
+  .combined-work-slide .learning-content-block>h2{
+    width:100%!important;max-width:100%!important;
+    font-size:var(--s2-title)!important;
+    line-height:1.08!important;letter-spacing:-.035em!important;
+    white-space:normal!important;overflow-wrap:break-word!important;
+    text-wrap:balance;
+  }
+  .combined-work-slide>.kicker,
+  .combined-work-slide .learning-content-block>.kicker{
+    max-width:100%!important;width:auto!important;
+    font-size:var(--s2-kicker)!important;
+    line-height:1.35!important;letter-spacing:.11em!important;
+    white-space:normal!important;
+  }
+  .combined-work-slide>.summary-intro,
+  .combined-work-slide .learning-content-block>.summary-intro{
+    width:100%!important;max-width:100%!important;
+    font-size:var(--s2-intro)!important;line-height:1.52!important;
+    overflow-wrap:break-word!important;
+  }
+  .combined-work-slide .compact-section-divider{
+    width:100%!important;gap:10px!important;
+    padding:clamp(10px,3vw,14px)!important;
+    margin:8px 0 2px!important;align-items:flex-start!important;
+  }
+  .combined-work-slide .compact-section-divider>span{
+    flex:0 0 30px!important;width:30px!important;height:30px!important;
+    font-size:11px!important;
+  }
+  .combined-work-slide .compact-section-divider h3,
+  .combined-work-slide .activity-group-heading{
+    font-size:var(--s2-section)!important;line-height:1.25!important;
+    overflow-wrap:break-word!important;
+  }
+  .combined-work-slide .compact-section-divider p{
+    font-size:clamp(11.5px,3.2vw,13.5px)!important;
+    line-height:1.45!important;overflow-wrap:break-word!important;
+  }
+  .combined-work-slide .activity-photo-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:clamp(7px,2vw,10px)!important;
+  }
+  .combined-work-slide .activity-photo-card{
+    padding:clamp(7px,2.2vw,10px)!important;
+    border-radius:13px!important;
+  }
+  .combined-work-slide .activity-photo-card strong{
+    width:100%!important;max-width:100%!important;
+    font-size:var(--s2-photo-label)!important;
+    line-height:1.35!important;white-space:normal!important;
+    overflow-wrap:break-word!important;text-wrap:pretty;
+  }
+  .combined-work-slide .learning-content-block{
+    width:100%!important;gap:clamp(9px,2.6vw,13px)!important;
+    margin-top:clamp(16px,4vw,24px)!important;
+    padding-top:clamp(15px,4vw,22px)!important;
+  }
+  .combined-work-slide .learning-content-block .summary-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:clamp(8px,2.4vw,11px)!important;
+    width:100%!important;
+  }
+  .combined-work-slide .summary-card{
+    width:100%!important;min-width:0!important;
+    padding:clamp(12px,3.4vw,16px)!important;
+    border-radius:14px!important;
+  }
+  .combined-work-slide .summary-card strong{
+    display:block!important;width:100%!important;max-width:100%!important;
+    font-size:var(--s2-card-title)!important;
+    line-height:1.3!important;overflow-wrap:break-word!important;
+    text-wrap:pretty;
+  }
+  .combined-work-slide .summary-card span{
+    display:block!important;width:100%!important;max-width:100%!important;
+    font-size:var(--s2-card-body)!important;
+    line-height:1.55!important;overflow-wrap:break-word!important;
+    word-break:normal!important;
+  }
+  .combined-work-slide .summary-icon{font-size:clamp(18px,5vw,23px)!important;margin-bottom:8px!important;}
+  .combined-work-slide .compact-learning-note{
+    width:100%!important;padding:clamp(12px,3.3vw,16px)!important;
+  }
+  .combined-work-slide .compact-learning-note strong{
+    font-size:var(--s2-card-title)!important;line-height:1.3!important;
+  }
+  .combined-work-slide .compact-learning-note span{
+    display:block!important;font-size:var(--s2-card-body)!important;
+    line-height:1.55!important;overflow-wrap:break-word!important;
+  }
+}
+/* Mode BIG TEKS tetap lebih besar, tetapi juga tetap responsif pada HP. */
+@media (max-width:700px){
+  body[data-big-text="true"] .combined-work-slide{
+    --s2-title:clamp(30px,8vw,46px);
+    --s2-intro:clamp(14px,4vw,17px);
+    --s2-section:clamp(19px,5vw,24px);
+    --s2-card-title:clamp(16px,4.5vw,19px);
+    --s2-card-body:clamp(14px,3.9vw,17px);
+    --s2-photo-label:clamp(13px,3.7vw,16px);
+  }
+}
+/* Ponsel posisi landscape: tetap nyaman dibaca dan tidak melebar keluar layar. */
+@media (max-width:900px) and (max-height:520px) and (orientation:landscape){
+  .combined-work-slide>h2,
+  .combined-work-slide .learning-content-block>h2{font-size:clamp(22px,5.5vh,32px)!important;}
+  .combined-work-slide .summary-card strong{font-size:clamp(12px,3.2vh,15px)!important;}
+  .combined-work-slide .summary-card span{font-size:clamp(11px,2.8vh,13px)!important;line-height:1.4!important;}
+  .combined-work-slide .activity-photo-card strong{font-size:clamp(10px,2.7vh,12px)!important;}
+}
+</style>
+
 </head>
 <body>
 <div id="timer-countdown" data-step="3" aria-live="assertive" aria-atomic="true" hidden>
@@ -4368,11 +4495,16 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
     else if(event.key.toLowerCase()==='f'){full.click();}
     else if(event.key.toLowerCase()==='g'){openOverview();}
   });
+  // Navigasi geser hanya untuk perangkat non-mobile.
+  // Di HP semua gerakan sentuh dipakai untuk scroll konten; pindah slide lewat dock saja.
   let touchX=null;
+  const mobileScrollOnly=()=>window.matchMedia('(max-width:700px), (pointer: coarse)').matches;
   document.addEventListener('touchstart',event=>{
+    if(mobileScrollOnly()) { touchX=null; return; }
     if(gate.hidden&&overview.hidden&&!event.target.closest('#presentation-timer'))touchX=event.changedTouches[0].screenX;
   },{passive:true});
   document.addEventListener('touchend',event=>{
+    if(mobileScrollOnly()) { touchX=null; return; }
     if(touchX===null)return;
     const delta=event.changedTouches[0].screenX-touchX;
     if(Math.abs(delta)>65)go(current+(delta<0?1:-1));
@@ -4656,6 +4788,14 @@ body[data-big-text="true"] .results-closing-slide .closing-search-keyword strong
     display:none!important;animation:none!important;filter:none!important;
   }
   #glass-transition, #glass-transition *{display:none!important;animation:none!important;transition:none!important;}
+}
+</style>
+
+
+<style id="mobile-scroll-navigation-fix">
+@media (max-width:700px), (pointer:coarse){
+  #slides .slide{touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;}
+  #slides .slide *{ -webkit-tap-highlight-color:transparent; }
 }
 </style>
 

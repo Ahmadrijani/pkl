@@ -1,397 +1,449 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arsip Dokumen PKL</title>
+<title>Dokumen PKL</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:35px 0;
+    background:#15191f;
+    font-family:Arial,sans-serif;
+    color:#edf3fa;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 30px 16px;
-    background:
-        radial-gradient(circle at top left, #253d58 0%, transparent 38%),
-        linear-gradient(145deg, #101722, #192535 55%, #101722);
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #f1f6fc;
+button{font-family:inherit}
+
+.container{
+    width:90%;
+    max-width:430px;
+    margin:auto;
+    text-align:center;
 }
 
-.container {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
+.judul-utama{
+    margin:0 0 25px;
+    font-size:25px;
+    font-weight:700;
+    color:#eef7ff;
 }
 
-/* HEADER */
-
-.header {
-    margin-bottom: 25px;
+.judul-utama i{
+    margin-right:8px;
+    color:#75cafa;
 }
 
-.header h1 {
-    margin: 0;
-    font-size: 27px;
-    font-weight: 650;
-    letter-spacing: .3px;
+/* HEADER BAGIAN */
+.header-bagian{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:25px 2px 13px;
+    color:#b9c8d6;
+    text-align:left;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:.7px;
+    text-transform:uppercase;
 }
 
-.header h1 span {
-    color: #70c5ff;
+.header-bagian i{
+    color:#77c9f6;
+    font-size:14px;
 }
 
-.header-icon {
-    display: inline-flex;
-    width: 43px;
-    height: 43px;
-    align-items: center;
-    justify-content: center;
-    margin-right: 9px;
-    border-radius: 13px;
-    background: linear-gradient(145deg, #328ad0, #164c82);
-    box-shadow:
-        inset 0 1px 1px #ffffff55,
-        0 5px 15px #0005;
-    font-size: 22px;
-    vertical-align: middle;
+/* DAFTAR DOKUMEN */
+.daftar-dokumen{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
 }
 
-/* TOGGLE */
-
-.toggle-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 16px 18px;
-    margin-bottom: 23px;
-    border: 1px solid #58718b;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #293e54, #1b2a3b);
-    box-shadow:
-        inset 0 1px 1px #ffffff20,
-        0 7px 18px #0003;
+.tombol-pdf{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    width:100%;
+    min-height:53px;
+    padding:15px;
+    border:1px solid #354352;
+    border-radius:13px;
+    background:#222c37;
+    color:#dceaf6;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:background .2s,border-color .2s,transform .2s;
 }
 
-.toggle-text {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.tombol-pdf i{
+    color:#79cafa;
+    font-size:16px;
 }
 
-.toggle-icon {
-    font-size: 25px;
+.tombol-pdf:hover{
+    background:#2a3a49;
+    border-color:#52758c;
+    transform:translateY(-1px);
 }
 
-.toggle-text strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
+.tombol-terbaru{
+    background:linear-gradient(135deg,#285875,#286d8d);
+    border-color:#4385a8;
+    color:#fff;
 }
 
-.toggle-text small {
-    display: block;
-    margin-top: 4px;
-    color: #aebfd0;
-    font-size: 12px;
+.tombol-terbaru i{
+    color:#b8e6ff;
 }
 
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 27px;
-    flex-shrink: 0;
+.tombol-terbaru:hover{
+    background:linear-gradient(135deg,#316c8d,#3283a6);
+    border-color:#75cafa;
 }
 
-.switch input {
-    width: 0;
-    height: 0;
-    opacity: 0;
+/* KOTAK BUKA LANGSUNG */
+.kotak-langsung{
+    margin-top:30px;
+    padding:17px;
+    border:1px solid #344958;
+    border-radius:17px;
+    background:#1d2832;
+    text-align:left;
 }
 
-.slider {
-    position: absolute;
-    inset: 0;
-    cursor: pointer;
-    border-radius: 30px;
-    background: #536477;
-    box-shadow: inset 0 2px 5px #0005;
-    transition: .25s;
+.header-langsung{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
 }
 
-.slider::before {
-    content: "";
-    position: absolute;
-    width: 21px;
-    height: 21px;
-    left: 3px;
-    top: 3px;
-    border-radius: 50%;
-    background: linear-gradient(#fff, #cbd8e5);
-    box-shadow: 0 2px 5px #0006;
-    transition: .25s;
+.header-langsung-ikon{
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:#29475b;
+    color:#87d4ff;
+    font-size:17px;
+    flex-shrink:0;
 }
 
-.switch input:checked + .slider {
-    background: linear-gradient(135deg, #36b8ff, #1675c4);
+.header-langsung h3{
+    margin:0;
+    color:#e8f5ff;
+    font-size:14px;
 }
 
-.switch input:checked + .slider::before {
-    transform: translateX(23px);
+.header-langsung p{
+    margin:5px 0 0;
+    color:#91a5b6;
+    font-size:11px;
 }
 
-/* SECTION */
-
-.section-title {
-    margin: 27px 0 13px;
-    color: #a9c9e7;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+.daftar-langsung{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
 }
 
-/* DOCUMENT CARD */
-
-.document-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+/* TOMBOL BUKA LANGSUNG */
+.tombol-langsung-pdf{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    width:100%;
+    min-height:49px;
+    padding:13px 14px;
+    border:1px solid #354e5e;
+    border-radius:11px;
+    background:#263744;
+    color:#d9efff;
+    font-size:12px;
+    font-weight:bold;
+    text-align:left;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.document {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-height: 82px;
-    padding: 15px;
-    border: 1px solid #425b75;
-    border-radius: 13px;
-    background: linear-gradient(145deg, #26394e, #1a293a);
-    color: #fff;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow:
-        inset 0 1px 1px #ffffff14,
-        0 5px 12px #0003;
-    transition: .2s;
+.tombol-langsung-pdf:hover{
+    background:#30495b;
+    border-color:#69b9e5;
 }
 
-.document:hover {
-    transform: translateY(-3px);
-    border-color: #65baff;
-    background: linear-gradient(145deg, #304d69, #20364d);
-    box-shadow:
-        inset 0 1px 1px #ffffff25,
-        0 8px 18px #0004;
+.teks-tombol-langsung{
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
-.document:active {
-    transform: scale(.98);
+.teks-tombol-langsung i{
+    color:#80d0ff;
+    font-size:15px;
 }
 
-.doc-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 47px;
-    height: 47px;
-    flex-shrink: 0;
-    border: 1px solid #ffffff25;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #378fc7, #1b568b);
-    box-shadow:
-        inset 0 1px 1px #ffffff55,
-        0 3px 8px #0004;
-    font-size: 23px;
+.panah-langsung{
+    color:#89a9bd;
+    font-size:12px;
 }
 
-.doc-info {
-    min-width: 0;
-    flex: 1;
+/* FOKUS */
+button:focus-visible,
+a:focus-visible{
+    outline:2px solid #78cefa;
+    outline-offset:3px;
 }
 
-.doc-info strong {
-    display: block;
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 600;
+/* NOTIFIKASI */
+.notifikasi{
+    position:fixed;
+    left:50%;
+    bottom:24px;
+    z-index:30;
+    width:calc(100% - 32px);
+    max-width:390px;
+    padding:14px 16px;
+    border:1px solid #3d6178;
+    border-radius:13px;
+    background:#243541;
+    color:#e5f5ff;
+    font-size:13px;
+    line-height:1.5;
+    box-shadow:0 10px 35px rgba(0,0,0,.3);
+    opacity:0;
+    transform:translate(-50%,16px);
+    pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
 }
 
-.doc-info small {
-    display: block;
-    margin-top: 5px;
-    color: #a9c1d8;
-    font-size: 11px;
+.notifikasi.tampil{
+    opacity:1;
+    transform:translate(-50%,0);
 }
 
-.doc-arrow {
-    color: #8bcfff;
-    font-size: 20px;
+/* HALAMAN LOADING */
+#halamanLoading{
+    display:none;
+    width:100%;
+    max-width:430px;
+    padding:24px;
 }
 
-/* MODAL PDF */
-
-dialog {
-    width: min(950px, 95vw);
-    height: 88vh;
-    max-width: 100%;
-    max-height: 100%;
-    padding: 0;
-    border: 1px solid #55738f;
-    border-radius: 15px;
-    background: #172638;
-    color: white;
-    overflow: hidden;
-    box-shadow: 0 15px 60px #000a;
+.panel-loading{
+    position:relative;
+    width:100%;
+    padding:35px 22px;
+    border:1px solid #354453;
+    border-radius:19px;
+    background:#202a35;
+    text-align:center;
+    box-shadow:0 18px 55px rgba(0,0,0,.25);
 }
 
-dialog::backdrop {
-    background: #050b13cc;
-    backdrop-filter: blur(5px);
+.panel-loading p{
+    color:#aab7c4;
+    font-size:14px;
+    line-height:1.7;
+    margin:0;
 }
 
-.pdf-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 55px;
-    padding: 10px 15px;
-    border-bottom: 1px solid #425b75;
-    background: linear-gradient(145deg, #304b67, #1c3045);
+.tombol-batal{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:35px;
+    height:35px;
+    border:1px solid #435464;
+    border-radius:11px;
+    background:#2b3743;
+    color:#e5f5ff;
+    font-size:16px;
+    cursor:pointer;
 }
 
-.pdf-title {
-    font-size: 14px;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.tombol-batal:hover{
+    background:#49343a;
+    border-color:#a36a73;
 }
 
-.close-button {
-    width: 34px;
-    height: 34px;
-    border: 1px solid #ffffff25;
-    border-radius: 9px;
-    background: #ffffff12;
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
+.loader{
+    width:54px;
+    height:54px;
+    margin:0 auto 22px;
+    border:4px solid #394756;
+    border-top-color:#69cafa;
+    border-radius:50%;
+    animation:putar .8s linear infinite;
 }
 
-.close-button:hover {
-    background: #d94b4b;
+@keyframes putar{
+    to{transform:rotate(360deg)}
 }
 
-.pdf-content {
-    position: relative;
-    width: 100%;
-    height: calc(100% - 55px);
-    background: #111923;
+.panel-loading h2{
+    font-size:21px;
+    margin:0 0 12px;
 }
 
-.pdf-frame {
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: white;
+.track{
+    height:9px;
+    margin:23px 0 11px;
+    border-radius:20px;
+    background:#394756;
+    overflow:hidden;
 }
 
-.loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 14px;
-    background: #172638;
-    z-index: 2;
-    transition: opacity .2s;
+.fill{
+    height:100%;
+    width:0;
+    border-radius:inherit;
+    background:linear-gradient(90deg,#258bc2,#69d0ff);
+    transition:width .15s linear;
 }
 
-.loading.hidden {
-    display: none;
+.fill.indeterminate{
+    width:34%;
+    animation:jalan 1.25s ease-in-out infinite alternate;
 }
 
-.spinner {
-    width: 38px;
-    height: 38px;
-    border: 4px solid #ffffff25;
-    border-top-color: #69c5ff;
-    border-radius: 50%;
-    animation: putar .8s linear infinite;
+@keyframes jalan{
+    from{transform:translateX(0)}
+    to{transform:translateX(190%)}
 }
 
-.loading-text {
-    color: #c5d8e9;
-    font-size: 13px;
+.status{
+    color:#d8efff;
+    font-size:13px;
+    font-weight:bold;
+    min-height:19px;
+    overflow-wrap:anywhere;
 }
 
-.progress-track {
-    width: 150px;
-    height: 4px;
-    border-radius: 10px;
-    background: #ffffff20;
-    overflow: hidden;
+.pesan-sabar{
+    margin-top:9px!important;
+    color:#d8efff!important;
+    font-weight:bold;
 }
 
-.progress-bar {
-    width: 35%;
-    height: 100%;
-    border-radius: 10px;
-    background: #65c5ff;
-    animation: gerak 1.2s ease-in-out infinite;
+/* PANEL ERROR */
+.error{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    border:1px solid #62464b;
+    border-radius:14px;
+    background:#30282c;
+    text-align:left;
 }
 
-@keyframes putar {
-    to {
-        transform: rotate(360deg);
-    }
+.error-judul{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#ffccd2;
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:10px;
 }
 
-@keyframes gerak {
-    0% { transform: translateX(-110%); }
-    100% { transform: translateX(350%); }
+.error-judul i{
+    color:#ff9eaa;
+    font-size:18px;
 }
 
-/* RESPONSIVE */
+.error-pesan{
+    color:#e6cbd0;
+    font-size:13px;
+    line-height:1.7;
+    margin:0;
+}
 
-@media (max-width: 600px) {
-    body {
-        padding: 23px 13px;
-    }
+.error-detail{
+    display:block;
+    margin-top:12px;
+    padding-top:11px;
+    border-top:1px solid #594047;
+    color:#c4a8ae;
+    font-size:11px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
 
-    .header h1 {
-        font-size: 23px;
-    }
+/* TOMBOL ERROR */
+.aksi-error{
+    display:none;
+    margin-top:16px;
+}
 
-    .document-list {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
+.tombol-buka-langsung-error{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    min-height:57px;
+    padding:17px 12px;
+    border:1px solid #5aadd5;
+    border-radius:13px;
+    background:linear-gradient(135deg,#286383,#287da5);
+    color:#fff;
+    text-decoration:none;
+    text-align:center;
+    font-size:14px;
+    font-weight:bold;
+    box-shadow:0 5px 16px rgba(0,0,0,.18);
+    transition:.2s;
+}
 
-    .document {
-        min-height: 75px;
-    }
+.tombol-buka-langsung-error:hover{
+    background:linear-gradient(135deg,#347a9d,#3293bd);
+    border-color:#9cddff;
+    transform:translateY(-1px);
+}
 
-    .toggle-box {
-        padding: 14px;
-    }
+.tombol-kembali{
+    display:block;
+    width:100%;
+    margin-top:10px;
+    padding:14px;
+    border:1px solid #405466;
+    border-radius:11px;
+    background:#2b3946;
+    color:#d8efff;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
 
-    dialog {
-        width: 100%;
-        height: 92vh;
-        border-radius: 12px;
+@media(max-width:420px){
+    .container{width:92%}
+    .tombol-pdf{font-size:13px}
+    .kotak-langsung{padding:14px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
     }
 }
 </style>
@@ -399,265 +451,747 @@ dialog::backdrop {
 
 <body>
 
-<div class="container">
+<!-- HALAMAN UTAMA -->
+<main class="container" id="halamanUtama">
 
-    <header class="header">
-        <h1>
-            <span class="header-icon">🗂️</span>
-            Arsip <span>Dokumen PKL</span>
-        </h1>
-    </header>
+    <h2 class="judul-utama">
+        <i class="fa-solid fa-folder-open"></i>
+        Dokumen PKL
+    </h2>
 
-    <!-- TOGGLE LANGSUNG BUKA PDF -->
+    <!-- DAFTAR DOKUMEN -->
+    <div class="header-bagian">
+        <i class="fa-solid fa-book"></i>
+        Daftar Dokumen
+    </div>
 
-    <div class="toggle-box">
+    <div class="daftar-dokumen">
 
-        <div class="toggle-text">
-            <span class="toggle-icon">📂</span>
-            <div>
-                <strong>Langsung buka PDF (untuk semua)</strong>
-                <small id="statusToggle">Mode pratinjau aktif</small>
+        <!-- LAPORAN TERBARU -->
+        <button
+            type="button"
+            class="tombol-pdf tombol-terbaru"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20DIGITAL%2013-12-2026.pdf"
+            data-nama="Laporan PKL Terbaru"
+            data-jenis="pdf">
+
+            <i class="fa-solid fa-star"></i>
+            Baca Laporan PKL Terbaru
+        </button>
+
+        <!-- LAPORAN PKL -->
+        <button
+            type="button"
+            class="tombol-pdf"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20AHMAD%20RIJANI%20ASIA%20PRINT%20TAMIANG%20LAYANG.pdf"
+            data-nama="Laporan PKL Ahmad Rijani"
+            data-jenis="pdf">
+
+            <i class="fa-solid fa-file-pdf"></i>
+            Baca Laporan PKL
+        </button>
+
+        <!-- PRESENTASI 37 HALAMAN -->
+        <button
+            type="button"
+            class="tombol-pdf"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/37%20HALAMAN.pdf"
+            data-nama="Presentasi Jadul 37 Halaman"
+            data-jenis="pdf">
+
+            <i class="fa-solid fa-file-pdf"></i>
+            Presentasi Jadul (37 Halaman)
+        </button>
+
+        <!-- PRESENTASI 62 HALAMAN -->
+        <button
+            type="button"
+            class="tombol-pdf"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/62%20HALAMAN.pdf"
+            data-nama="Presentasi 62 Halaman"
+            data-jenis="pdf">
+
+            <i class="fa-solid fa-file-pdf"></i>
+            Presentasi (62 Halaman)
+        </button>
+
+        <!-- PRESENTASI SIDANG -->
+        <button
+            type="button"
+            class="tombol-pdf"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/SIDANG%20PKL%20PDF%202.pdf"
+            data-nama="Presentasi Sidang"
+            data-jenis="pdf">
+
+            <i class="fa-solid fa-file-pdf"></i>
+            Presentasi Sidang
+        </button>
+
+        <!-- SIDANG VERSI 1 -->
+        <button
+            type="button"
+            class="tombol-pdf"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/Presentasi-Laporan-1.html"
+            data-nama="Sidang PKL Versi 1"
+            data-jenis="html">
+
+            <i class="fa-solid fa-display"></i>
+            Buka Sidang PKL Versi 1
+        </button>
+
+        <!-- SIDANG VERSI 2 -->
+        <button
+            type="button"
+            class="tombol-pdf"
+            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/presentasi-2.html"
+            data-nama="Sidang PKL Versi 2"
+            data-jenis="html">
+
+            <i class="fa-solid fa-display"></i>
+            Buka Sidang PKL Versi 2
+        </button>
+
+    </div>
+
+
+    <!-- BAGIAN BUKA LANGSUNG PDF -->
+    <section class="kotak-langsung">
+
+        <div class="header-langsung">
+
+            <div class="header-langsung-ikon">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </div>
+
+            <div>
+                <h3>Buka Langsung PDF</h3>
+                <p>Daftar file PDF versi asli</p>
+            </div>
+
         </div>
 
-        <label class="switch">
-            <input type="checkbox" id="toggleLangsung">
-            <span class="slider"></span>
-        </label>
+        <div class="daftar-langsung">
+
+            <button
+                type="button"
+                class="tombol-langsung-pdf"
+                data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20DIGITAL%2013-12-2026.pdf"
+                data-nama="Laporan PKL Terbaru">
+
+                <span class="teks-tombol-langsung">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Laporan PKL Terbaru
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
+            </button>
+
+            <button
+                type="button"
+                class="tombol-langsung-pdf"
+                data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20AHMAD%20RIJANI%20ASIA%20PRINT%20TAMIANG%20LAYANG.pdf"
+                data-nama="Laporan PKL Ahmad Rijani">
+
+                <span class="teks-tombol-langsung">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Laporan PKL
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
+            </button>
+
+            <button
+                type="button"
+                class="tombol-langsung-pdf"
+                data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/37%20HALAMAN.pdf"
+                data-nama="Presentasi Jadul 37 Halaman">
+
+                <span class="teks-tombol-langsung">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Presentasi Jadul (37 Halaman)
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
+            </button>
+
+            <button
+                type="button"
+                class="tombol-langsung-pdf"
+                data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/62%20HALAMAN.pdf"
+                data-nama="Presentasi 62 Halaman">
+
+                <span class="teks-tombol-langsung">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Presentasi (62 Halaman)
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
+            </button>
+
+            <button
+                type="button"
+                class="tombol-langsung-pdf"
+                data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/SIDANG%20PKL%20PDF%202.pdf"
+                data-nama="Presentasi Sidang">
+
+                <span class="teks-tombol-langsung">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Presentasi Sidang
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- HALAMAN LOADING -->
+<section id="halamanLoading" aria-live="polite">
+
+    <div class="panel-loading">
+
+        <button
+            type="button"
+            class="tombol-batal"
+            id="tombolBatal"
+            aria-label="Batalkan download">
+
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="loader" id="ikonLoading"></div>
+
+        <h2 id="judulLoading">Sedang memuat dokumen</h2>
+
+        <p id="pesanLoading">
+            Dokumen sedang disiapkan.
+        </p>
+
+        <div class="track" id="trackLoading">
+            <div class="fill indeterminate" id="barLoading"></div>
+        </div>
+
+        <div class="status" id="statusLoading">
+            Menghubungkan ke server...
+        </div>
+
+        <p class="pesan-sabar" id="pesanSabar">
+            Sabar ya, masih loading...
+        </p>
+
+        <!-- PANEL ERROR -->
+        <div class="error" id="errorLoading">
+
+            <div class="error-judul">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="judulError">Koneksi terganggu</span>
+            </div>
+
+            <p class="error-pesan" id="pesanError">
+                Sepertinya koneksi ke server sedang terganggu.
+            </p>
+
+            <span class="error-detail" id="detailError"></span>
+
+        </div>
+
+        <!-- AKSI ERROR -->
+        <div class="aksi-error" id="aksiError">
+
+            <a
+                id="tautanLangsung"
+                class="tombol-buka-langsung-error"
+                href="#">
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                BUKA LANGSUNG PDF
+            </a>
+
+            <button
+                type="button"
+                class="tombol-kembali"
+                id="tombolKembali">
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Kembali ke daftar dokumen
+            </button>
+
+        </div>
 
     </div>
 
-    <!-- DOKUMEN PDF -->
+</section>
 
-    <div class="section-title">📄 Dokumen PDF</div>
 
-    <div class="document-list">
-
-        <button class="document" type="button"
-            data-tipe="pdf"
-            data-judul="Presentasi Jadul - 37 Halaman"
-            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/37%20HALAMAN.pdf">
-
-            <span class="doc-icon">📊</span>
-            <span class="doc-info">
-                <strong>Presentasi Jadul</strong>
-                <small>37 Halaman · PDF</small>
-            </span>
-            <span class="doc-arrow">›</span>
-        </button>
-
-        <button class="document" type="button"
-            data-tipe="pdf"
-            data-judul="Presentasi - 62 Halaman"
-            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/62%20HALAMAN.pdf">
-
-            <span class="doc-icon">📈</span>
-            <span class="doc-info">
-                <strong>Presentasi 62 Halaman</strong>
-                <small>62 Halaman · PDF</small>
-            </span>
-            <span class="doc-arrow">›</span>
-        </button>
-
-        <button class="document" type="button"
-            data-tipe="pdf"
-            data-judul="Sidang PKL PDF 2"
-            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/SIDANG%20PKL%20PDF%202.pdf">
-
-            <span class="doc-icon">🎓</span>
-            <span class="doc-info">
-                <strong>Sidang PKL PDF 2</strong>
-                <small>Dokumen sidang · PDF</small>
-            </span>
-            <span class="doc-arrow">›</span>
-        </button>
-
-        <button class="document" type="button"
-            data-tipe="pdf"
-            data-judul="Laporan PKL Digital Terbaru"
-            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20DIGITAL%2013-12-2026.pdf">
-
-            <span class="doc-icon">📘</span>
-            <span class="doc-info">
-                <strong>Laporan PKL Terbaru</strong>
-                <small>13 Desember 2026 · PDF</small>
-            </span>
-            <span class="doc-arrow">›</span>
-        </button>
-
-        <button class="document" type="button"
-            data-tipe="pdf"
-            data-judul="Laporan PKL Ahmad Rijani"
-            data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20AHMAD%20RIJANI%20ASIA%20PRINT%20TAMIANG%20LAYANG.pdf">
-
-            <span class="doc-icon">📕</span>
-            <span class="doc-info">
-                <strong>Laporan PKL Versi Lama</strong>
-                <small>Asia Print Tamiang Layang · PDF</small>
-            </span>
-            <span class="doc-arrow">›</span>
-        </button>
-
-    </div>
-
-    <!-- DOKUMEN HTML -->
-
-    <div class="section-title">🌐 Presentasi Digital</div>
-
-    <div class="document-list">
-
-        <a class="document"
-            href="https://ahmadrijani.github.io/pkl/file/laporan-pkl/Presentasi-Laporan-1.html"
-            target="_blank" rel="noopener">
-
-            <span class="doc-icon">🖥️</span>
-            <span class="doc-info">
-                <strong>Presentasi Laporan 1</strong>
-                <small>Presentasi digital · HTML</small>
-            </span>
-            <span class="doc-arrow">↗</span>
-        </a>
-
-        <a class="document"
-            href="https://ahmadrijani.github.io/pkl/file/laporan-pkl/presentasi-2.html"
-            target="_blank" rel="noopener">
-
-            <span class="doc-icon">🎞️</span>
-            <span class="doc-info">
-                <strong>Presentasi Laporan 2</strong>
-                <small>Presentasi digital · HTML</small>
-            </span>
-            <span class="doc-arrow">↗</span>
-        </a>
-
-    </div>
-
+<!-- NOTIFIKASI -->
+<div
+    class="notifikasi"
+    id="notifikasi"
+    role="status"
+    aria-live="polite">
 </div>
 
-<!-- MODAL PDF -->
-
-<dialog id="pdfDialog">
-
-    <div class="pdf-header">
-        <div class="pdf-title" id="pdfTitle">Membuka dokumen...</div>
-        <button class="close-button" id="tutupPDF" type="button">×</button>
-    </div>
-
-    <div class="pdf-content">
-
-        <div class="loading" id="loadingPDF">
-            <div class="spinner"></div>
-            <div class="loading-text">Memuat dokumen...</div>
-            <div class="progress-track">
-                <div class="progress-bar"></div>
-            </div>
-        </div>
-
-        <iframe
-            class="pdf-frame"
-            id="pdfFrame"
-            title="Pratinjau PDF">
-        </iframe>
-
-    </div>
-
-</dialog>
 
 <script>
-const toggleLangsung = document.getElementById("toggleLangsung");
-const statusToggle = document.getElementById("statusToggle");
 
-const pdfDialog = document.getElementById("pdfDialog");
-const pdfFrame = document.getElementById("pdfFrame");
-const pdfTitle = document.getElementById("pdfTitle");
-const loadingPDF = document.getElementById("loadingPDF");
-const tutupPDF = document.getElementById("tutupPDF");
+// STATUS DOWNLOAD
+let sedangMemuat = false;
+let timerNotifikasi = null;
+let urlPDFAktif = "";
+let pengendaliDownload = null;
 
-// Status toggle hanya tersimpan selama halaman terbuka.
-// Refresh halaman akan mengembalikan toggle ke OFF.
 
-toggleLangsung.addEventListener("change", function () {
+// ELEMENT HTML
+const halamanUtama = document.getElementById("halamanUtama");
+const halamanLoading = document.getElementById("halamanLoading");
+const notifikasi = document.getElementById("notifikasi");
+const tombolKembali = document.getElementById("tombolKembali");
+const tautanLangsung = document.getElementById("tautanLangsung");
 
-    if (this.checked) {
 
-        const setuju = confirm(
-            "Aktifkan mode Langsung Buka PDF untuk semua dokumen?\n\n" +
-            "Jika diaktifkan, setiap PDF akan langsung dibuka menggunakan file PDF aslinya.\n\n" +
-            "Pilih OK untuk mengaktifkan atau Tidak untuk membatalkan."
-        );
+// NOTIFIKASI
+function tampilkanNotifikasi(pesan){
 
-        if (!setuju) {
-            this.checked = false;
-            return;
-        }
+    notifikasi.textContent = pesan;
+    notifikasi.classList.add("tampil");
 
-        statusToggle.textContent = "Mode langsung buka PDF aktif";
+    clearTimeout(timerNotifikasi);
 
-    } else {
+    timerNotifikasi = setTimeout(
+        ()=>notifikasi.classList.remove("tampil"),
+        3500
+    );
 
-        statusToggle.textContent = "Mode pratinjau aktif";
+}
+
+
+// FORMAT UKURAN FILE
+function formatUkuran(bytes){
+
+    if(bytes < 1024)
+        return bytes + " B";
+
+    if(bytes < 1024*1024)
+        return (bytes/1024).toFixed(1) + " KB";
+
+    return (bytes/(1024*1024)).toFixed(1) + " MB";
+
+}
+
+
+// UPDATE LOADING
+function perbaruiLoading(persen,status,indeterminate=false){
+
+    const bar = document.getElementById("barLoading");
+
+    bar.classList.toggle("indeterminate",indeterminate);
+
+    if(!indeterminate){
+        bar.style.width = persen + "%";
+    }
+
+    document.getElementById("statusLoading").textContent = status;
+
+}
+
+
+// KEMBALI KE DAFTAR
+function kembaliKeDaftar(){
+
+    halamanLoading.style.display = "none";
+    halamanUtama.style.display = "block";
+
+    document.title = "Dokumen PKL";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+// TAMPILKAN HALAMAN LOADING
+function tampilkanHalamanLoading(nama){
+
+    halamanUtama.style.display = "none";
+    halamanLoading.style.display = "block";
+
+    document.title = "Memuat " + nama + "...";
+
+    document.getElementById("ikonLoading").style.display = "block";
+
+    document.getElementById("judulLoading").textContent =
+        "Sedang mengunduh " + nama;
+
+    document.getElementById("pesanLoading").textContent =
+        "Dokumen sedang diunduh agar bisa dibuka dengan lancar.";
+
+    document.getElementById("pesanSabar").style.display = "block";
+
+    document.getElementById("pesanSabar").textContent =
+        "Sabar ya, masih loading...";
+
+    document.getElementById("trackLoading").style.display = "block";
+
+    document.getElementById("errorLoading").style.display = "none";
+
+    document.getElementById("aksiError").style.display = "none";
+
+    perbaruiLoading(
+        0,
+        "Menghubungkan ke server...",
+        true
+    );
+
+}
+
+
+// TAMPILKAN ERROR
+function tampilkanError(error){
+
+    document.getElementById("ikonLoading").style.display = "none";
+
+    document.getElementById("pesanSabar").style.display = "none";
+
+    document.getElementById("trackLoading").style.display = "none";
+
+    const judulError = document.getElementById("judulError");
+    const pesanError = document.getElementById("pesanError");
+    const detailError = document.getElementById("detailError");
+
+
+    // ERROR KONEKSI
+    if(error.name === "TypeError"){
+
+        judulError.textContent = "Koneksi terganggu";
+
+        pesanError.textContent =
+            "Tidak dapat terhubung ke server. Periksa koneksi internet atau coba buka PDF secara langsung.";
 
     }
 
-});
+    // FILE TIDAK DITEMUKAN
+    else if(error.status === 404){
 
-// Klik dokumen PDF
+        judulError.textContent = "Dokumen tidak ditemukan";
 
-document.querySelectorAll('[data-tipe="pdf"]').forEach(function (tombol) {
+        pesanError.textContent =
+            "File yang diminta tidak ditemukan di server. Periksa kembali alamat dokumen.";
 
-    tombol.addEventListener("click", function () {
+    }
 
-        const url = this.dataset.url;
-        const judul = this.dataset.judul;
+    // SERVER ERROR
+    else if(error.status >= 500){
 
-        // Jika toggle aktif, langsung buka file PDF asli.
+        judulError.textContent = "Server sedang bermasalah";
 
-        if (toggleLangsung.checked) {
-            window.open(url, "_blank", "noopener,noreferrer");
-            return;
+        pesanError.textContent =
+            "Server sedang mengalami gangguan dan belum dapat mengirim dokumen. Silakan coba lagi atau buka PDF secara langsung.";
+
+    }
+
+    // ERROR LAINNYA
+    else{
+
+        judulError.textContent = "Dokumen gagal dimuat";
+
+        pesanError.textContent =
+            "Terjadi gangguan saat mengambil dokumen. Kamu masih bisa mencoba membuka file dari alamat aslinya.";
+
+    }
+
+
+    detailError.textContent =
+        "Keterangan: " +
+        (error.status
+            ? "HTTP " + error.status
+            : error.message || "Kesalahan tidak diketahui.");
+
+    document.getElementById("judulLoading").textContent =
+        "Dokumen belum berhasil dimuat";
+
+    document.getElementById("pesanLoading").textContent =
+        "Download tidak dapat diselesaikan.";
+
+    document.getElementById("errorLoading").style.display = "block";
+
+    tautanLangsung.href = urlPDFAktif;
+
+    document.getElementById("aksiError").style.display = "block";
+
+    document.title = "Gagal Memuat Dokumen";
+
+}
+
+
+// DOWNLOAD DAN BUKA PDF
+async function muatPDF(url,nama){
+
+    if(sedangMemuat) return;
+
+    sedangMemuat = true;
+
+    pengendaliDownload = new AbortController();
+
+    urlPDFAktif = url;
+
+    tampilkanHalamanLoading(nama);
+
+    tampilkanNotifikasi(
+        "Download " + nama + " dimulai."
+    );
+
+    try{
+
+        const response = await fetch(url,{
+            cache:"no-cache",
+            signal:pengendaliDownload.signal
+        });
+
+
+        // CEK STATUS SERVER
+        if(!response.ok){
+
+            const error = new Error(
+                "Server mengirim status HTTP " + response.status + "."
+            );
+
+            error.status = response.status;
+
+            throw error;
+
         }
 
-        // Jika toggle OFF, tampilkan pratinjau di dalam halaman.
 
-        pdfTitle.textContent = judul;
-        loadingPDF.classList.remove("hidden");
+        const ukuran =
+            Number(response.headers.get("Content-Length")) || 0;
 
-        pdfFrame.src = url;
+        let blob;
 
-        pdfDialog.showModal();
+
+        // DOWNLOAD DENGAN PROGRESS
+        if(response.body && response.body.getReader){
+
+            const reader = response.body.getReader();
+
+            const chunks = [];
+
+            let diterima = 0;
+
+            while(true){
+
+                const hasil = await reader.read();
+
+                if(hasil.done) break;
+
+                chunks.push(hasil.value);
+
+                diterima += hasil.value.byteLength;
+
+                if(ukuran > 0){
+
+                    const persen = Math.min(
+                        99,
+                        Math.round((diterima/ukuran)*100)
+                    );
+
+                    perbaruiLoading(
+                        persen,
+                        persen + "% • " +
+                        formatUkuran(diterima) +
+                        " / " +
+                        formatUkuran(ukuran)
+                    );
+
+                }else{
+
+                    perbaruiLoading(
+                        0,
+                        formatUkuran(diterima) +
+                        " diterima • Dokumen masih dimuat",
+                        true
+                    );
+
+                }
+
+            }
+
+            blob = new Blob(chunks,{
+                type:
+                    response.headers.get("Content-Type") ||
+                    "application/pdf"
+            });
+
+        }else{
+
+            perbaruiLoading(
+                0,
+                "Sabar ya, masih loading...",
+                true
+            );
+
+            blob = await response.blob();
+
+        }
+
+
+        // DOWNLOAD SELESAI
+        perbaruiLoading(
+            100,
+            "100% • Download selesai"
+        );
+
+        document.getElementById("ikonLoading").style.display = "none";
+
+        document.getElementById("judulLoading").textContent =
+            "Download selesai";
+
+        document.getElementById("pesanLoading").textContent =
+            nama + " sedang dibuka di tab ini...";
+
+        document.getElementById("pesanSabar").textContent =
+            "Selesai. Membuka dokumen...";
+
+        document.title = "Membuka " + nama + "...";
+
+        tampilkanNotifikasi(
+            "Download selesai. Membuka " + nama + "."
+        );
+
+
+        // BUKA PDF DARI BLOB
+        const objectURL = URL.createObjectURL(blob);
+
+        window.location.replace(objectURL);
+
+
+    }catch(error){
+
+        if(error.name === "AbortError") return;
+
+        tampilkanError(error);
+
+        tampilkanNotifikasi(
+            "Dokumen gagal dimuat. Gunakan tombol buka langsung PDF."
+        );
+
+        sedangMemuat = false;
+
+        pengendaliDownload = null;
+
+    }
+
+}
+
+
+// BUKA PDF LANGSUNG
+function bukaPDFLangsung(url,nama){
+
+    tampilkanNotifikasi(
+        "Membuka " + nama + " dari alamat asli..."
+    );
+
+    window.location.assign(url);
+
+}
+
+
+// BUKA DOKUMEN UTAMA
+function bukaDokumen(url,nama,jenis){
+
+    if(sedangMemuat) return;
+
+    if(jenis === "pdf"){
+
+        muatPDF(url,nama);
+
+    }else{
+
+        tampilkanNotifikasi(
+            "Membuka " + nama + "..."
+        );
+
+        window.location.assign(url);
+
+    }
+
+}
+
+
+// SEMUA TOMBOL DOKUMEN UTAMA
+document.querySelectorAll(".tombol-pdf[data-url]").forEach(tombol=>{
+
+    tombol.addEventListener("click",()=>{
+
+        bukaDokumen(
+            tombol.dataset.url,
+            tombol.dataset.nama || "Dokumen",
+            tombol.dataset.jenis || "pdf"
+        );
 
     });
 
 });
 
-// PDF selesai dimuat
 
-pdfFrame.addEventListener("load", function () {
-    loadingPDF.classList.add("hidden");
+// SEMUA TOMBOL BUKA LANGSUNG
+document.querySelectorAll(".tombol-langsung-pdf[data-url]").forEach(tombol=>{
+
+    tombol.addEventListener("click",()=>{
+
+        bukaPDFLangsung(
+            tombol.dataset.url,
+            tombol.dataset.nama || "Dokumen"
+        );
+
+    });
+
 });
 
-// Tutup pratinjau
 
-function tutupPratinjau() {
-    pdfDialog.close();
-    pdfFrame.src = "about:blank";
-    loadingPDF.classList.remove("hidden");
+// BATALKAN DOWNLOAD
+function batalkanDownload(){
+
+    if(pengendaliDownload){
+        pengendaliDownload.abort();
+    }
+
+    pengendaliDownload = null;
+
+    sedangMemuat = false;
+
+    kembaliKeDaftar();
+
+    tampilkanNotifikasi(
+        "Download dibatalkan."
+    );
+
 }
 
-tutupPDF.addEventListener("click", tutupPratinjau);
 
-// Klik area luar modal
+// TOMBOL BATAL
+document.getElementById("tombolBatal")
+    .addEventListener("click",batalkanDownload);
 
-pdfDialog.addEventListener("click", function (event) {
-    if (event.target === pdfDialog) {
-        tutupPratinjau();
+
+// TOMBOL KEMBALI SETELAH ERROR
+tombolKembali.addEventListener("click",()=>{
+
+    if(pengendaliDownload){
+        pengendaliDownload.abort();
     }
-});
 
-// Tombol ESC
+    pengendaliDownload = null;
 
-pdfDialog.addEventListener("cancel", function () {
-    pdfFrame.src = "about:blank";
+    sedangMemuat = false;
+
+    kembaliKeDaftar();
+
 });
 
 </script>

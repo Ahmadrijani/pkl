@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-*{box-sizing:border-box}
+*{
+    box-sizing:border-box;
+}
 
 body{
     margin:0;
@@ -20,10 +22,12 @@ body{
     padding:35px 0;
     background:#15191f;
     font-family:Arial,sans-serif;
-    color:#edf3fa;
+    color:#fff;
 }
 
-button{font-family:inherit}
+button{
+    font-family:inherit;
+}
 
 .container{
     width:90%;
@@ -32,16 +36,11 @@ button{font-family:inherit}
     text-align:center;
 }
 
+/* JUDUL */
 .judul-utama{
     margin:0 0 25px;
     font-size:25px;
     font-weight:700;
-    color:#eef7ff;
-}
-
-.judul-utama i{
-    margin-right:8px;
-    color:#75cafa;
 }
 
 /* HEADER BAGIAN */
@@ -50,17 +49,11 @@ button{font-family:inherit}
     align-items:center;
     gap:9px;
     margin:25px 2px 13px;
-    color:#b9c8d6;
     text-align:left;
     font-size:12px;
     font-weight:bold;
     letter-spacing:.7px;
     text-transform:uppercase;
-}
-
-.header-bagian i{
-    color:#77c9f6;
-    font-size:14px;
 }
 
 /* DAFTAR DOKUMEN */
@@ -81,16 +74,10 @@ button{font-family:inherit}
     border:1px solid #354352;
     border-radius:13px;
     background:#222c37;
-    color:#dceaf6;
     font-size:14px;
     font-weight:bold;
     cursor:pointer;
     transition:background .2s,border-color .2s,transform .2s;
-}
-
-.tombol-pdf i{
-    color:#79cafa;
-    font-size:16px;
 }
 
 .tombol-pdf:hover{
@@ -102,11 +89,6 @@ button{font-family:inherit}
 .tombol-terbaru{
     background:linear-gradient(135deg,#285875,#286d8d);
     border-color:#4385a8;
-    color:#fff;
-}
-
-.tombol-terbaru i{
-    color:#b8e6ff;
 }
 
 .tombol-terbaru:hover{
@@ -139,20 +121,17 @@ button{font-family:inherit}
     justify-content:center;
     border-radius:12px;
     background:#29475b;
-    color:#87d4ff;
     font-size:17px;
     flex-shrink:0;
 }
 
 .header-langsung h3{
     margin:0;
-    color:#e8f5ff;
     font-size:14px;
 }
 
 .header-langsung p{
     margin:5px 0 0;
-    color:#91a5b6;
     font-size:11px;
 }
 
@@ -174,7 +153,6 @@ button{font-family:inherit}
     border:1px solid #354e5e;
     border-radius:11px;
     background:#263744;
-    color:#d9efff;
     font-size:12px;
     font-weight:bold;
     text-align:left;
@@ -193,13 +171,7 @@ button{font-family:inherit}
     gap:10px;
 }
 
-.teks-tombol-langsung i{
-    color:#80d0ff;
-    font-size:15px;
-}
-
 .panah-langsung{
-    color:#89a9bd;
     font-size:12px;
 }
 
@@ -222,7 +194,6 @@ a:focus-visible{
     border:1px solid #3d6178;
     border-radius:13px;
     background:#243541;
-    color:#e5f5ff;
     font-size:13px;
     line-height:1.5;
     box-shadow:0 10px 35px rgba(0,0,0,.3);
@@ -257,7 +228,6 @@ a:focus-visible{
 }
 
 .panel-loading p{
-    color:#aab7c4;
     font-size:14px;
     line-height:1.7;
     margin:0;
@@ -272,7 +242,6 @@ a:focus-visible{
     border:1px solid #435464;
     border-radius:11px;
     background:#2b3743;
-    color:#e5f5ff;
     font-size:16px;
     cursor:pointer;
 }
@@ -328,7 +297,6 @@ a:focus-visible{
 }
 
 .status{
-    color:#d8efff;
     font-size:13px;
     font-weight:bold;
     min-height:19px;
@@ -337,7 +305,6 @@ a:focus-visible{
 
 .pesan-sabar{
     margin-top:9px!important;
-    color:#d8efff!important;
     font-weight:bold;
 }
 
@@ -356,19 +323,16 @@ a:focus-visible{
     display:flex;
     align-items:center;
     gap:10px;
-    color:#ffccd2;
     font-size:15px;
     font-weight:bold;
     margin-bottom:10px;
 }
 
 .error-judul i{
-    color:#ff9eaa;
     font-size:18px;
 }
 
 .error-pesan{
-    color:#e6cbd0;
     font-size:13px;
     line-height:1.7;
     margin:0;
@@ -379,7 +343,6 @@ a:focus-visible{
     margin-top:12px;
     padding-top:11px;
     border-top:1px solid #594047;
-    color:#c4a8ae;
     font-size:11px;
     line-height:1.6;
     overflow-wrap:anywhere;
@@ -402,7 +365,6 @@ a:focus-visible{
     border:1px solid #5aadd5;
     border-radius:13px;
     background:linear-gradient(135deg,#286383,#287da5);
-    color:#fff;
     text-decoration:none;
     text-align:center;
     font-size:14px;
@@ -425,7 +387,6 @@ a:focus-visible{
     border:1px solid #405466;
     border-radius:11px;
     background:#2b3946;
-    color:#d8efff;
     font-size:13px;
     font-weight:bold;
     cursor:pointer;
@@ -437,6 +398,13 @@ a:focus-visible{
     .kotak-langsung{padding:14px}
 }
 
+/* SEMUA TEKS DAN IKON PUTIH */
+body,
+body *{
+    color:#fff !important;
+}
+
+/* ANIMASI RAMAH AKSES */
 @media(prefers-reduced-motion:reduce){
     *,
     *::before,
@@ -572,6 +540,7 @@ a:focus-visible{
 
         <div class="daftar-langsung">
 
+            <!-- LAPORAN TERBARU -->
             <button
                 type="button"
                 class="tombol-langsung-pdf"
@@ -586,6 +555,7 @@ a:focus-visible{
                 <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
             </button>
 
+            <!-- LAPORAN PKL -->
             <button
                 type="button"
                 class="tombol-langsung-pdf"
@@ -600,6 +570,7 @@ a:focus-visible{
                 <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
             </button>
 
+            <!-- PRESENTASI 37 HALAMAN -->
             <button
                 type="button"
                 class="tombol-langsung-pdf"
@@ -614,6 +585,7 @@ a:focus-visible{
                 <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
             </button>
 
+            <!-- PRESENTASI 62 HALAMAN -->
             <button
                 type="button"
                 class="tombol-langsung-pdf"
@@ -628,6 +600,7 @@ a:focus-visible{
                 <i class="fa-solid fa-arrow-up-right-from-square panah-langsung"></i>
             </button>
 
+            <!-- PRESENTASI SIDANG -->
             <button
                 type="button"
                 class="tombol-langsung-pdf"
@@ -683,6 +656,7 @@ a:focus-visible{
             Sabar ya, masih loading...
         </p>
 
+
         <!-- PANEL ERROR -->
         <div class="error" id="errorLoading">
 
@@ -698,6 +672,7 @@ a:focus-visible{
             <span class="error-detail" id="detailError"></span>
 
         </div>
+
 
         <!-- AKSI ERROR -->
         <div class="aksi-error" id="aksiError">

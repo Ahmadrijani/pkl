@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -83,9 +82,7 @@ h2{
 }
 
 .tombol-pdf:focus-visible,
-.tombol-batal:focus-visible,
-.tombol-aksi:focus-visible,
-.input-password:focus-visible{
+.tombol-batal:focus-visible{
     outline:2px solid #69d0ff;
     outline-offset:3px;
 }
@@ -131,7 +128,6 @@ h2{
     transform:translate(-50%,0);
 }
 
-#halamanPassword,
 #halamanLoading{
     display:none;
     width:100%;
@@ -139,7 +135,6 @@ h2{
     padding:24px;
 }
 
-.panel-password,
 .panel-loading{
     position:relative;
     width:100%;
@@ -151,80 +146,11 @@ h2{
     box-shadow:0 18px 55px rgba(0,0,0,.28);
 }
 
-.ikon-kunci{
-    width:54px;
-    height:54px;
-    margin:0 auto 19px;
-    display:grid;
-    place-items:center;
-    border:1px solid #45647a;
-    border-radius:16px;
-    background:#293b49;
-    color:#8bd8ff;
-    font-size:25px;
-}
-
-.panel-password h2{
-    font-size:21px;
-}
-
-.panel-password p,
 .panel-loading p{
     color:#aab7c4;
     font-size:14px;
     line-height:1.7;
     margin:0;
-}
-
-.input-password{
-    display:block;
-    width:100%;
-    margin:22px 0 10px;
-    padding:14px 15px;
-    border:1px solid #526170;
-    border-radius:10px;
-    background:#151d26;
-    color:#fff;
-    font-size:16px;
-    outline:none;
-}
-
-.input-password:focus{
-    border-color:#56b9ec;
-}
-
-.pesan-password{
-    min-height:19px;
-    margin:8px 0 13px;
-    color:#ffb9c0;
-    font-size:13px;
-    line-height:1.5;
-}
-
-.grup-aksi{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-}
-
-.tombol-aksi{
-    padding:12px 10px;
-    border:1px solid #45647a;
-    border-radius:9px;
-    background:#293b49;
-    color:#d8efff;
-    font-size:13px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.tombol-aksi.utama{
-    background:#24516b;
-    border-color:#438bb2;
-}
-
-.tombol-aksi:hover{
-    filter:brightness(1.15);
 }
 
 .tombol-batal{
@@ -361,100 +287,99 @@ h2{
         Silakan pilih dokumen PKL yang ingin dibuka.
     </p>
 
-    <!-- LAPORAN PKL TERBARU TANPA PASSWORD -->
+    <!-- LAPORAN PKL TERBARU -->
     <button
         type="button"
         class="tombol-pdf tombol-terbaru"
-        id="tombolLaporanTerbaru">
+        data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20DIGITAL%2013-12-2026.pdf"
+        data-nama="Laporan PKL Terbaru"
+        data-jenis="pdf">
+
         Baca Laporan PKL Terbaru
+
     </button>
 
     <p class="judul-langsung">Arsip Dokumen</p>
 
-    <!-- ARSIP 1 -->
-    <button type="button" class="tombol-pdf"
+    <!-- LAPORAN PKL -->
+    <button
+        type="button"
+        class="tombol-pdf"
         data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20AHMAD%20RIJANI%20ASIA%20PRINT%20TAMIANG%20LAYANG.pdf"
         data-nama="Laporan PKL Ahmad Rijani"
         data-jenis="pdf">
+
         Baca Laporan PKL
+
     </button>
 
-    <!-- ARSIP 2 -->
-    <button type="button" class="tombol-pdf"
+    <!-- PRESENTASI JADUL 37 HALAMAN -->
+    <button
+        type="button"
+        class="tombol-pdf"
+        data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/37%20HALAMAN.pdf"
+        data-nama="Presentasi Jadul 37 Halaman"
+        data-jenis="pdf">
+
+        Presentasi Jadul (37 Halaman)
+
+    </button>
+
+    <!-- PRESENTASI 62 HALAMAN -->
+    <button
+        type="button"
+        class="tombol-pdf"
+        data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/62%20HALAMAN.pdf"
+        data-nama="Presentasi 62 Halaman"
+        data-jenis="pdf">
+
+        Presentasi (62 Halaman)
+
+    </button>
+
+    <!-- PRESENTASI SIDANG -->
+    <button
+        type="button"
+        class="tombol-pdf"
+        data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/SIDANG%20PKL%20PDF%202.pdf"
+        data-nama="Presentasi Sidang"
+        data-jenis="pdf">
+
+        Presentasi Sidang
+
+    </button>
+
+    <!-- SIDANG PKL VERSI 1 -->
+    <button
+        type="button"
+        class="tombol-pdf"
         data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/Presentasi-Laporan-1.html"
         data-nama="Sidang PKL Versi 1"
         data-jenis="html">
+
         Buka Sidang PKL Versi 1
+
     </button>
 
-    <!-- ARSIP 3 -->
-    <button type="button" class="tombol-pdf"
+    <!-- SIDANG PKL VERSI 2 -->
+    <button
+        type="button"
+        class="tombol-pdf"
         data-url="https://ahmadrijani.github.io/pkl/file/laporan-pkl/presentasi-2.html"
         data-nama="Sidang PKL Versi 2"
         data-jenis="html">
+
         Buka Sidang PKL Versi 2
+
     </button>
 
     <div class="catatan">
         <strong>Informasi</strong><br>
-        Laporan PKL terbaru dapat dibuka langsung tanpa password.
-        Dokumen arsip lainnya dilindungi dengan halaman password.
+        Semua dokumen dapat dibuka langsung tanpa password.
+        Silakan pilih dokumen yang ingin dibaca.
     </div>
 
 </main>
-
-
-<!-- HALAMAN PASSWORD -->
-<section id="halamanPassword" aria-live="polite">
-
-    <div class="panel-password">
-
-        <div class="ikon-kunci" aria-hidden="true">🔒</div>
-
-        <h2>Dokumen Dilindungi</h2>
-
-        <p id="deskripsiPassword">
-            Masukkan password untuk membuka dokumen.
-        </p>
-
-        <form id="formPassword">
-
-            <input
-                class="input-password"
-                id="inputPassword"
-                type="password"
-                placeholder="Masukkan password"
-                autocomplete="off"
-                required>
-
-            <div
-                class="pesan-password"
-                id="pesanPassword"
-                role="alert">
-            </div>
-
-            <div class="grup-aksi">
-
-                <button
-                    type="button"
-                    class="tombol-aksi"
-                    id="tombolBatalPassword">
-                    Kembali
-                </button>
-
-                <button
-                    type="submit"
-                    class="tombol-aksi utama">
-                    Buka Dokumen
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</section>
 
 
 <!-- HALAMAN LOADING -->
@@ -467,7 +392,9 @@ h2{
             class="tombol-batal"
             id="tombolBatal"
             aria-label="Batalkan download">
+
             ×
+
         </button>
 
         <div class="loader" id="ikonLoading"></div>
@@ -481,7 +408,12 @@ h2{
         </p>
 
         <div class="track" id="trackLoading">
-            <div class="fill indeterminate" id="barLoading"></div>
+
+            <div
+                class="fill indeterminate"
+                id="barLoading">
+            </div>
+
         </div>
 
         <div class="status" id="statusLoading">
@@ -522,41 +454,22 @@ h2{
 
 <script>
 
-// PASSWORD UNTUK ARSIP
-// Pengunci ini hanya berada di sisi browser.
-const KATA_SANDI = "GAK TAU";
-
-
-// URL LAPORAN TERBARU
-const URL_LAPORAN_TERBARU =
-    "https://ahmadrijani.github.io/pkl/file/laporan-pkl/LAPORAN%20PKL%20DIGITAL%2013-12-2026.pdf";
-
-
+// STATUS DOWNLOAD
 let sedangMemuat = false;
-let timerNotifikasi;
+let timerNotifikasi = null;
 let urlPDFAktif = "";
 let pengendaliDownload = null;
-let dokumenTerpilih = null;
 
 
 // ELEMENT HTML
 const halamanUtama =
     document.getElementById("halamanUtama");
 
-const halamanPassword =
-    document.getElementById("halamanPassword");
-
 const halamanLoading =
     document.getElementById("halamanLoading");
 
 const notifikasi =
     document.getElementById("notifikasi");
-
-const inputPassword =
-    document.getElementById("inputPassword");
-
-const pesanPassword =
-    document.getElementById("pesanPassword");
 
 const tombolKembali =
     document.getElementById("tombolKembali");
@@ -614,13 +527,10 @@ function perbaruiLoading(persen,status,indeterminate=false){
 // KEMBALI KE DAFTAR DOKUMEN
 function kembaliKeDaftar(){
 
-    halamanPassword.style.display = "none";
     halamanLoading.style.display = "none";
     halamanUtama.style.display = "block";
 
     document.title = "Dokumen PKL";
-
-    dokumenTerpilih = null;
 
     window.scrollTo({
         top:0,
@@ -630,34 +540,9 @@ function kembaliKeDaftar(){
 }
 
 
-// MEMINTA PASSWORD
-function mintaPassword(dokumen){
-
-    if(sedangMemuat) return;
-
-    dokumenTerpilih = dokumen;
-
-    halamanUtama.style.display = "none";
-    halamanLoading.style.display = "none";
-    halamanPassword.style.display = "block";
-
-    document.title = "Password Dokumen PKL";
-
-    document.getElementById("deskripsiPassword").textContent =
-        "Masukkan password untuk membuka " + dokumen.nama + ".";
-
-    inputPassword.value = "";
-    pesanPassword.textContent = "";
-
-    setTimeout(()=>inputPassword.focus(),50);
-
-}
-
-
 // HALAMAN LOADING
 function tampilkanHalamanLoading(nama){
 
-    halamanPassword.style.display = "none";
     halamanUtama.style.display = "none";
     halamanLoading.style.display = "block";
 
@@ -874,33 +759,42 @@ async function muatPDF(url,nama){
 }
 
 
-// BUKA DOKUMEN SETELAH PASSWORD BENAR
-function bukaDokumenTerpilih(){
+// BUKA DOKUMEN
+function bukaDokumen(url,nama,jenis){
 
-    if(!dokumenTerpilih) return;
+    if(sedangMemuat) return;
 
-    const dokumen = dokumenTerpilih;
+    if(jenis === "pdf"){
 
-    dokumenTerpilih = null;
-
-    if(dokumen.jenis === "pdf"){
-
-        muatPDF(
-            dokumen.url,
-            dokumen.nama
-        );
+        muatPDF(url,nama);
 
     }else{
 
         tampilkanNotifikasi(
-            "Password benar. Membuka " + dokumen.nama + "..."
+            "Membuka " + nama + "..."
         );
 
-        window.location.assign(dokumen.url);
+        window.location.assign(url);
 
     }
 
 }
+
+
+// SEMUA TOMBOL DOKUMEN
+document.querySelectorAll(".tombol-pdf[data-url]").forEach(tombol=>{
+
+    tombol.addEventListener("click",()=>{
+
+        bukaDokumen(
+            tombol.dataset.url,
+            tombol.dataset.nama || "Dokumen",
+            tombol.dataset.jenis || "pdf"
+        );
+
+    });
+
+});
 
 
 // BATALKAN DOWNLOAD
@@ -921,80 +815,6 @@ function batalkanDownload(){
     );
 
 }
-
-
-// ========================================
-// LAPORAN PKL TERBARU
-// TANPA PASSWORD
-// ========================================
-
-document.getElementById("tombolLaporanTerbaru")
-    .addEventListener("click",()=>{
-
-        // Langsung menjalankan download PDF.
-        // Tidak melewati mintaPassword().
-        muatPDF(
-            URL_LAPORAN_TERBARU,
-            "Laporan PKL Terbaru"
-        );
-
-    });
-
-
-// ========================================
-// DOKUMEN ARSIP
-// TETAP MENGGUNAKAN PASSWORD
-// ========================================
-
-document.querySelectorAll(".tombol-pdf[data-url]").forEach(tombol=>{
-
-    tombol.addEventListener("click",()=>{
-
-        mintaPassword({
-
-            url:tombol.dataset.url,
-
-            nama:tombol.dataset.nama || "Dokumen",
-
-            jenis:tombol.dataset.jenis || "pdf"
-
-        });
-
-    });
-
-});
-
-
-// ========================================
-// FORM PASSWORD
-// ========================================
-
-document.getElementById("formPassword")
-    .addEventListener("submit",event=>{
-
-        event.preventDefault();
-
-        if(inputPassword.value === KATA_SANDI){
-
-            bukaDokumenTerpilih();
-
-        }else{
-
-            pesanPassword.textContent =
-                "Password salah. Silakan coba lagi.";
-
-            inputPassword.value = "";
-
-            inputPassword.focus();
-
-        }
-
-    });
-
-
-// TOMBOL KEMBALI PASSWORD
-document.getElementById("tombolBatalPassword")
-    .addEventListener("click",kembaliKeDaftar);
 
 
 // TOMBOL BATAL DOWNLOAD
